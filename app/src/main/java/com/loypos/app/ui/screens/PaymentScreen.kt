@@ -101,6 +101,8 @@ import com.loypos.app.ui.theme.LoyTextSecondary
 import com.loypos.app.ui.theme.LoyWarning
 import com.loypos.app.ui.theme.TabularMoneyStyle
 import com.loypos.app.ui.theme.accessibleTouchTarget
+import com.loypos.app.ui.theme.LoyRadiusMd
+import com.loypos.app.ui.theme.LoyWarningLight
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneOffset
@@ -234,7 +236,7 @@ fun PaymentScreen(
                         Text("Pickup ${formatShortDate(cartSession.rentalStartMs)}", maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                     Surface(
-                        shape = RoundedCornerShape(9.dp),
+                        shape = RoundedCornerShape(LoyRadiusMd),
                         color = LoySurfaceVariant,
                         modifier = Modifier.weight(1f).heightIn(min = metrics.minTouchTarget),
                     ) {
@@ -273,7 +275,7 @@ fun PaymentScreen(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(9.dp))
+                        .clip(RoundedCornerShape(LoyRadiusMd))
                         .padding(vertical = 2.dp),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically,
@@ -318,8 +320,8 @@ fun PaymentScreen(
 
                 if (conflicts.isNotEmpty()) {
                     Surface(
-                        shape = RoundedCornerShape(9.dp),
-                        color = Color(0xFFFFF3E0),
+                        shape = RoundedCornerShape(LoyRadiusMd),
+                        color = LoyWarningLight,
                         border = BorderStroke(1.dp, LoyWarning.copy(alpha = 0.4f)),
                         modifier = Modifier.fillMaxWidth().testTag("checkout_conflict_banner"),
                     ) {
@@ -375,12 +377,12 @@ fun PaymentScreen(
                 }
 
                 Surface(
-                    shape = RoundedCornerShape(9.dp),
+                    shape = RoundedCornerShape(LoyRadiusMd),
                     color = if (selectedCustomer != null) LoyGreenLight.copy(alpha = 0.55f) else LoySurfaceVariant,
                     border = BorderStroke(1.dp, if (selectedCustomer != null) LoyGreen.copy(alpha = 0.35f) else LoyBorder),
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(9.dp))
+                        .clip(RoundedCornerShape(LoyRadiusMd))
                         .clickable { showCustomerSheet = true }
                         .testTag("checkout_customer_summary"),
                 ) {
@@ -600,7 +602,7 @@ fun PaymentScreen(
             horizontalArrangement = Arrangement.spacedBy(metrics.itemGap),
         ) {
             Surface(
-                shape = RoundedCornerShape(10.dp),
+                shape = RoundedCornerShape(LoyRadiusMd),
                 color = LoySurface,
                 border = BorderStroke(1.dp, LoyGreen),
                 modifier = Modifier.weight(1f),
@@ -616,7 +618,7 @@ fun PaymentScreen(
                 }
             }
             Surface(
-                shape = RoundedCornerShape(10.dp),
+                shape = RoundedCornerShape(LoyRadiusMd),
                 color = if (diffCents >= 0L) LoyGreenLight else LoySurfaceVariant,
                 border = BorderStroke(1.dp, if (diffCents >= 0L) LoyGreen else LoyBorder),
                 modifier = Modifier.weight(1f),
@@ -757,7 +759,7 @@ fun PaymentScreen(
                             )
                         } else {
                             Surface(
-                                shape = RoundedCornerShape(10.dp),
+                                shape = RoundedCornerShape(LoyRadiusMd),
                                 color = LoySurface,
                                 border = BorderStroke(1.dp, LoyBorder),
                                 modifier = Modifier.fillMaxWidth(),
@@ -820,7 +822,7 @@ fun PaymentScreen(
                         )
                     } else {
                         Surface(
-                            shape = RoundedCornerShape(10.dp),
+                            shape = RoundedCornerShape(LoyRadiusMd),
                             color = LoySurface,
                             border = BorderStroke(1.dp, LoyBorder),
                             modifier = Modifier.fillMaxWidth(),
@@ -905,12 +907,12 @@ private fun MethodCard(
 ) {
     val metrics = LocalLoyMetrics.current
     Surface(
-        shape = RoundedCornerShape(10.dp),
+        shape = RoundedCornerShape(LoyRadiusMd),
         color = if (selected) LoyGreenLight else LoySurface,
         border = BorderStroke(1.5.dp, if (selected) LoyGreen else LoyBorder),
         modifier = modifier
             .heightIn(min = metrics.minTouchTarget)
-            .clip(RoundedCornerShape(10.dp))
+            .clip(RoundedCornerShape(LoyRadiusMd))
             .clickable(onClick = onClick),
     ) {
         Row(

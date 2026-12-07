@@ -327,7 +327,7 @@ fun DesktopDashboardView(
                             )
                         } else {
                             Surface(
-                                shape = RoundedCornerShape(6.dp),
+                                shape = RoundedCornerShape(LoyRadiusSm),
                                 border = BorderStroke(1.dp, LoyBorder),
                                 modifier = Modifier.fillMaxWidth(),
                             ) {
@@ -668,7 +668,7 @@ fun DesktopDashboardView(
                                 }
                                 LinearProgressIndicator(
                                     progress = { (pct / 100.0).toFloat().coerceIn(0f, 1f) },
-                                    modifier = Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(999.dp)),
+                                    modifier = Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(LoyRadiusPill)),
                                     color = if (pct >= 80.0) LoyWarning else accent,
                                     trackColor = LoySurfaceVariant,
                                 )
@@ -1079,7 +1079,7 @@ fun EquipmentView(
                         ExposedDropdownMenuBox(expanded = catExpanded, onExpandedChange = { catExpanded = !catExpanded }) {
                             val catName = snapshot.categories.firstOrNull { it.id == categoryId }?.name ?: "Uncategorized"
                             Surface(
-                                shape = RoundedCornerShape(6.dp),
+                                shape = RoundedCornerShape(LoyRadiusSm),
                                 color = LoySurface,
                                 border = BorderStroke(1.dp, LoyBorder),
                                 modifier = Modifier
@@ -1205,12 +1205,12 @@ private fun SmallSquareStepBtn(
     val interaction = remember { MutableInteractionSource() }
     val hovered by interaction.collectIsHoveredAsState()
     Surface(
-        shape = RoundedCornerShape(4.dp),
+        shape = RoundedCornerShape(LoyRadiusXs),
         color = if (hovered) LoySurfaceVariant else LoySurface,
         border = BorderStroke(1.dp, if (hovered) LoyBorderStrong else LoyBorder),
         modifier = Modifier
             .size(24.dp)
-            .clip(RoundedCornerShape(4.dp))
+            .clip(RoundedCornerShape(LoyRadiusXs))
             .hoverable(interaction)
             .pointerHoverIcon(PointerIcon.Hand)
             .clickable(onClick = onClick),

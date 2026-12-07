@@ -129,6 +129,12 @@ import com.loypos.app.ui.theme.LoyTextPrimary
 import com.loypos.app.ui.theme.LoyTextSecondary
 import com.loypos.app.ui.theme.LoyWarning
 import com.loypos.app.ui.theme.TabularMoneyStyle
+import com.loypos.app.ui.theme.BackOfficeChartEmpty
+import com.loypos.app.ui.theme.LoyErrorLight
+import com.loypos.app.ui.theme.LoyRadiusMd
+import com.loypos.app.ui.theme.LoyRadiusPill
+import com.loypos.app.ui.theme.LoyRadiusSm
+import com.loypos.app.ui.theme.LoyWarningLight
 import java.util.Calendar
 import java.util.TimeZone
 
@@ -265,7 +271,7 @@ fun StockScreen(
                         onClick = { filterIdx = 1 },
                         label = { Text("Low Stock ($lowOnlyCount)", style = MaterialTheme.typography.labelMedium) },
                         colors = FilterChipDefaults.filterChipColors(
-                            selectedContainerColor = Color(0xFFFFF3E0),
+                            selectedContainerColor = LoyWarningLight,
                             selectedLabelColor = LoyWarning,
                         ),
                         modifier = Modifier.height(30.dp).testTag("stock_filter_low"),
@@ -277,7 +283,7 @@ fun StockScreen(
                         onClick = { filterIdx = 2 },
                         label = { Text("Out of Stock ($outCount)", style = MaterialTheme.typography.labelMedium) },
                         colors = FilterChipDefaults.filterChipColors(
-                            selectedContainerColor = Color(0xFFFFEBEE),
+                            selectedContainerColor = LoyErrorLight,
                             selectedLabelColor = LoyError,
                         ),
                         modifier = Modifier.height(30.dp).testTag("stock_filter_out"),
@@ -303,7 +309,7 @@ fun StockScreen(
                                 Box(
                                     modifier = Modifier
                                         .size(34.dp)
-                                        .clip(RoundedCornerShape(8.dp))
+                                        .clip(RoundedCornerShape(LoyRadiusSm))
                                         .background(if (data.settings.lowStockAlertsEnabled) LoyGreenLight else LoySurfaceVariant),
                                     contentAlignment = Alignment.Center,
                                 ) {
@@ -349,12 +355,12 @@ fun StockScreen(
                     items(trackedItems, key = { it.id }) { item ->
                         val isSelected = windowSize.useSplitPane && activeSplitStock?.id == item.id
                         Surface(
-                            shape = RoundedCornerShape(10.dp),
+                            shape = RoundedCornerShape(LoyRadiusMd),
                             color = if (isSelected) LoyGreenLight.copy(alpha = 0.25f) else LoySurface,
                             border = BorderStroke(if (isSelected) 1.5.dp else 1.dp, if (isSelected) LoyGreen else LoyBorder),
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clip(RoundedCornerShape(10.dp))
+                                .clip(RoundedCornerShape(LoyRadiusMd))
                                 .clickable { selectedItem = item },
                         ) {
                             Row(
@@ -375,8 +381,8 @@ fun StockScreen(
                                 PillBadge(
                                     text = formatQty(item.stock),
                                     backgroundColor = when {
-                                        item.stock <= 0.0 -> Color(0xFFFFEBEE)
-                                        isBelow -> Color(0xFFFFF3E0)
+                                        item.stock <= 0.0 -> LoyErrorLight
+                                        isBelow -> LoyWarningLight
                                         else -> LoyGreenLight
                                     },
                                     textColor = when {
@@ -393,7 +399,7 @@ fun StockScreen(
                         item { SectionHeader("Recent Stock Movements") }
                         items(data.movements.take(25), key = { it.id }) { mv ->
                             Surface(
-                                shape = RoundedCornerShape(10.dp),
+                                shape = RoundedCornerShape(LoyRadiusMd),
                                 color = LoySurface,
                                 border = BorderStroke(1.dp, LoyBorder),
                                 modifier = Modifier.fillMaxWidth(),
@@ -619,7 +625,7 @@ private fun StockAdjustFormContent(
         }
     }
 
-    Surface(color = LoySurfaceVariant, shape = RoundedCornerShape(10.dp), modifier = Modifier.fillMaxWidth()) {
+    Surface(color = LoySurfaceVariant, shape = RoundedCornerShape(LoyRadiusMd), modifier = Modifier.fillMaxWidth()) {
         Text(
             text = if (mode == "receive") "+${qtyText.ifEmpty { "0" }}" else qtyText.ifEmpty { "0" },
             style = TabularMoneyStyle.merge(MaterialTheme.typography.titleLarge),
@@ -751,12 +757,12 @@ fun CustomersScreen(
                         items(filtered, key = { it.id }) { cust ->
                             val isSelected = windowSize.useSplitPane && !isNew && activeSplitCustomer?.id == cust.id
                             Surface(
-                                shape = RoundedCornerShape(10.dp),
+                                shape = RoundedCornerShape(LoyRadiusMd),
                                 color = if (isSelected) LoyGreenLight.copy(alpha = 0.25f) else LoySurface,
                                 border = BorderStroke(if (isSelected) 1.5.dp else 1.dp, if (isSelected) LoyGreen else LoyBorder),
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .clip(RoundedCornerShape(10.dp))
+                                    .clip(RoundedCornerShape(LoyRadiusMd))
                                     .clickable {
                                         isNew = false
                                         editingCustomer = cust
@@ -835,7 +841,7 @@ fun CustomersScreen(
                                         custOrders.take(10).forEach { order ->
                                             val r = order.receipt
                                             Surface(
-                                                shape = RoundedCornerShape(8.dp),
+                                                shape = RoundedCornerShape(LoyRadiusSm),
                                                 color = LoyBackground,
                                                 border = BorderStroke(1.dp, LoyBorder),
                                                 modifier = Modifier.fillMaxWidth(),
@@ -1128,7 +1134,7 @@ fun ReportsScreen(
                     Box(
                         modifier = Modifier
                             .size(36.dp)
-                            .clip(RoundedCornerShape(8.dp))
+                            .clip(RoundedCornerShape(LoyRadiusSm))
                             .background(LoyGreenLight),
                         contentAlignment = Alignment.Center,
                     ) {
@@ -1177,7 +1183,7 @@ fun ReportsScreen(
                             val left = i * slot + (slot - barWidth) / 2f
                             val top = size.height - barHeight
                             drawRoundRect(
-                                color = if (point.totalCents > 0L) LoyGreen else Color(0xFFE0E0E0),
+                                color = if (point.totalCents > 0L) LoyGreen else BackOfficeChartEmpty,
                                 topLeft = Offset(left, top),
                                 size = Size(barWidth, barHeight),
                                 cornerRadius = CornerRadius(8f, 8f),
@@ -1210,7 +1216,7 @@ fun ReportsScreen(
                     }
                     LinearProgressIndicator(
                         progress = { if (cashCents + cardCents == 0L) 0f else cashFrac },
-                        modifier = Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(999.dp)),
+                        modifier = Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(LoyRadiusPill)),
                         color = LoyGreen,
                         trackColor = if (cardCents > 0L) LoyInfo else LoySurfaceVariant,
                     )
@@ -1231,7 +1237,7 @@ fun ReportsScreen(
                                 }
                                 LinearProgressIndicator(
                                     progress = { row.totalCents.toFloat() / maxCat.toFloat() },
-                                    modifier = Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(999.dp)),
+                                    modifier = Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(LoyRadiusPill)),
                                     color = LoyGreen,
                                     trackColor = LoySurfaceVariant,
                                 )
@@ -1362,7 +1368,7 @@ private fun SalesCsvExportSheet(
 
             // Date or Month stepper + calendar picker
             Surface(
-                shape = RoundedCornerShape(10.dp),
+                shape = RoundedCornerShape(LoyRadiusMd),
                 color = LoySurface,
                 border = BorderStroke(1.dp, LoyBorder),
                 modifier = Modifier.fillMaxWidth(),
@@ -1396,7 +1402,7 @@ private fun SalesCsvExportSheet(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(6.dp),
                         modifier = Modifier
-                            .clip(RoundedCornerShape(8.dp))
+                            .clip(RoundedCornerShape(LoyRadiusSm))
                             .clickable(enabled = period == SalesReportPeriod.DAILY) { showDatePicker = true }
                             .padding(horizontal = 10.dp, vertical = 8.dp)
                             .testTag("csv_period_label"),

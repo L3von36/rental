@@ -384,7 +384,7 @@ internal fun DesktopRentalOrderInspectorContent(
         // 24h Return Alert Banner inside Inspector when applicable
         if (inDue24hWindow) {
             Surface(
-                shape = RoundedCornerShape(6.dp),
+                shape = RoundedCornerShape(LoyRadiusSm),
                 color = if (overdue) LoyErrorLight else LoyWarningLight,
                 border = BorderStroke(1.dp, (if (overdue) LoyError else LoyWarning).copy(alpha = 0.35f)),
                 modifier = Modifier.fillMaxWidth(),
@@ -562,7 +562,7 @@ internal fun DesktopRentalOrderInspectorContent(
             onDismissRequest = { previewReceiptOrder = null },
             title = { Text("Receipt Copy · #${rec.number.toString().padStart(4, '0')}") },
             text = {
-                Surface(color = LoyBackground, shape = RoundedCornerShape(8.dp), border = BorderStroke(1.dp, LoyBorder)) {
+                Surface(color = LoyBackground, shape = RoundedCornerShape(LoyRadiusMd), border = BorderStroke(1.dp, LoyBorder)) {
                     Text(txt, fontFamily = FontFamily.Monospace, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(12.dp))
                 }
             },

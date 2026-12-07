@@ -82,6 +82,8 @@ import com.loypos.app.ui.theme.LoyTextSecondary
 import com.loypos.app.ui.theme.LoyWarning
 import com.loypos.app.ui.theme.LoyWarningLight
 import com.loypos.app.ui.theme.TabularMoneyStyle
+import com.loypos.app.ui.theme.LoyRadiusMd
+import com.loypos.app.ui.theme.LoyRadiusSm
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
@@ -156,7 +158,7 @@ fun InventoryCsvSheet(
                 Box(
                     modifier = Modifier
                         .size(36.dp)
-                        .clip(RoundedCornerShape(10.dp))
+                        .clip(RoundedCornerShape(LoyRadiusMd))
                         .background(LoyGreenLight),
                     contentAlignment = Alignment.Center,
                 ) {
@@ -213,7 +215,7 @@ fun InventoryCsvSheet(
                         modifier = Modifier
                             .fillMaxWidth()
                             .heightIn(min = 42.dp)
-                            .clip(RoundedCornerShape(8.dp))
+                            .clip(RoundedCornerShape(LoyRadiusSm))
                             .clickable { includeArchived = !includeArchived }
                             .padding(vertical = 2.dp),
                         verticalAlignment = Alignment.CenterVertically,
@@ -316,7 +318,7 @@ fun InventoryCsvSheet(
 
                     if (importErrorMessage != null) {
                         Surface(
-                            shape = RoundedCornerShape(10.dp),
+                            shape = RoundedCornerShape(LoyRadiusMd),
                             color = LoyErrorLight,
                             modifier = Modifier.fillMaxWidth(),
                         ) {
@@ -420,7 +422,7 @@ fun InventoryCsvSheet(
 
                         if (preview.errors.isNotEmpty()) {
                             Surface(
-                                shape = RoundedCornerShape(10.dp),
+                                shape = RoundedCornerShape(LoyRadiusMd),
                                 color = LoyErrorLight,
                                 modifier = Modifier.fillMaxWidth(),
                             ) {
@@ -448,7 +450,7 @@ fun InventoryCsvSheet(
 
                         if (preview.rows.isNotEmpty()) {
                             Surface(
-                                shape = RoundedCornerShape(10.dp),
+                                shape = RoundedCornerShape(LoyRadiusMd),
                                 color = LoySurfaceVariant,
                                 border = BorderStroke(1.dp, LoyBorder),
                                 modifier = Modifier.fillMaxWidth(),

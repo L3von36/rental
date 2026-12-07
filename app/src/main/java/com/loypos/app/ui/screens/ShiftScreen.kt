@@ -80,6 +80,7 @@ import com.loypos.app.ui.theme.LoyTextPrimary
 import com.loypos.app.ui.theme.LoyTextSecondary
 import com.loypos.app.ui.theme.LoyWarning
 import com.loypos.app.ui.theme.TabularMoneyStyle
+import com.loypos.app.ui.theme.LoyRadiusMd
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -286,7 +287,7 @@ fun ShiftScreen(
                 items(closedShifts, key = { it.id }) { shift ->
                     val diff = shift.overShortCents() ?: 0L
                     Surface(
-                        shape = RoundedCornerShape(10.dp),
+                        shape = RoundedCornerShape(LoyRadiusMd),
                         color = LoySurface,
                         border = BorderStroke(1.dp, LoyBorder),
                         modifier = Modifier.fillMaxWidth(),
@@ -445,7 +446,7 @@ private fun ShiftAmountSheet(
             }
             Surface(
                 color = LoySurfaceVariant,
-                shape = RoundedCornerShape(10.dp),
+                shape = RoundedCornerShape(LoyRadiusMd),
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Column(modifier = Modifier.padding(10.dp)) {

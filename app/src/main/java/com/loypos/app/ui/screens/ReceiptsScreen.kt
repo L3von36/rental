@@ -101,6 +101,9 @@ import com.loypos.app.ui.theme.LoyTextSecondary
 import com.loypos.app.ui.theme.LoyWarning
 import com.loypos.app.ui.theme.TabularMoneyStyle
 import com.loypos.app.ui.theme.accessibleTouchTarget
+import com.loypos.app.ui.theme.LoyRadiusMd
+import com.loypos.app.ui.theme.LoyRadiusSm
+import com.loypos.app.ui.theme.LoyWarningLight
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -263,7 +266,7 @@ fun ReceiptsScreen(
                                     onClick = { statusFilterIdx = idx },
                                     label = { Text(label, style = MaterialTheme.typography.labelSmall) },
                                     colors = FilterChipDefaults.filterChipColors(
-                                        selectedContainerColor = if (idx == 2) Color(0xFFFFF3E0) else LoyGreenLight,
+                                        selectedContainerColor = if (idx == 2) LoyWarningLight else LoyGreenLight,
                                         selectedLabelColor = if (idx == 2) LoyWarning else LoyGreen,
                                     ),
                                     modifier = Modifier.height(28.dp),
@@ -292,12 +295,12 @@ fun ReceiptsScreen(
                             val r = item.receipt
                             val isSelected = windowSize.useSplitPane && activeDetail?.receipt?.id == r.id
                             Surface(
-                                shape = RoundedCornerShape(10.dp),
+                                shape = RoundedCornerShape(LoyRadiusMd),
                                 color = LoySurface,
                                 border = BorderStroke(if (isSelected) 1.5.dp else 1.dp, if (isSelected) LoyGreen else LoyBorder),
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .clip(RoundedCornerShape(10.dp))
+                                    .clip(RoundedCornerShape(LoyRadiusMd))
                                     .clickable {
                                         if (windowSize.useSplitPane) {
                                             selectedReceiptId = r.id
@@ -314,7 +317,7 @@ fun ReceiptsScreen(
                                     Box(
                                         modifier = Modifier
                                             .size(34.dp)
-                                            .clip(RoundedCornerShape(8.dp))
+                                            .clip(RoundedCornerShape(LoyRadiusSm))
                                             .background(if (r.isCompleted) LoyGreenLight else LoyErrorLight),
                                         contentAlignment = Alignment.Center,
                                     ) {
@@ -337,7 +340,7 @@ fun ReceiptsScreen(
                                             when {
                                                 !r.isCompleted -> PillBadge(text = "Refunded", backgroundColor = LoyErrorLight, textColor = LoyError)
                                                 r.isReturned -> PillBadge(text = "Returned", backgroundColor = LoyGreenLight, textColor = LoyGreen)
-                                                r.isOverdue(currentTimeMs) -> PillBadge(text = "Overdue", backgroundColor = Color(0xFFFFF3E0), textColor = LoyWarning)
+                                                r.isOverdue(currentTimeMs) -> PillBadge(text = "Overdue", backgroundColor = LoyWarningLight, textColor = LoyWarning)
                                                 else -> PillBadge(text = "Out", backgroundColor = LoyInfoLight, textColor = LoyInfo)
                                             }
                                         }
@@ -642,7 +645,7 @@ internal fun ReceiptDetailContent(
                         backgroundColor = when {
                             !r.isCompleted -> LoyErrorLight
                             r.isReturned -> LoyGreenLight
-                            overdue -> Color(0xFFFFF3E0)
+                            overdue -> LoyWarningLight
                             else -> LoyInfoLight
                         },
                         textColor = when {

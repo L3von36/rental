@@ -551,7 +551,7 @@ private fun DesktopDispatchEditorDialog(
                         onExpandedChange = { orderMenuExpanded = !orderMenuExpanded },
                     ) {
                         Surface(
-                            shape = RoundedCornerShape(6.dp),
+                            shape = RoundedCornerShape(LoyRadiusSm),
                             color = LoySurface,
                             border = BorderStroke(1.dp, LoyBorder),
                             modifier = Modifier

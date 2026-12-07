@@ -81,6 +81,9 @@ import com.loypos.app.ui.theme.LoyTextSecondary
 import com.loypos.app.ui.theme.LoyWarning
 import com.loypos.app.ui.theme.TabularMoneyStyle
 import com.loypos.app.ui.theme.accessibleTouchTarget
+import com.loypos.app.ui.theme.LoyRadiusMd
+import com.loypos.app.ui.theme.LoyRadiusXs
+import com.loypos.app.ui.theme.LoyWarningLight
 import java.time.LocalDate
 import java.time.YearMonth
 
@@ -220,7 +223,7 @@ private fun CalendarDayTile(
     val bgColor by animateColorAsState(
         targetValue = when {
             isSelected -> LoyGreen
-            cell.overdueCount > 0 -> Color(0xFFFFF3E0)
+            cell.overdueCount > 0 -> LoyWarningLight
             cell.activeCount > 0 -> LoyInfoLight.copy(alpha = 0.65f)
             isToday -> LoyGreenLight.copy(alpha = 0.65f)
             else -> Color.Transparent
@@ -240,12 +243,12 @@ private fun CalendarDayTile(
     }
 
     Surface(
-        shape = RoundedCornerShape(9.dp),
+        shape = RoundedCornerShape(LoyRadiusMd),
         color = bgColor,
         border = if (borderColor != Color.Transparent) BorderStroke(1.2.dp, borderColor) else null,
         modifier = modifier
             .heightIn(min = 48.dp)
-            .clip(RoundedCornerShape(9.dp))
+            .clip(RoundedCornerShape(LoyRadiusMd))
             .clickable(onClick = onClick)
             .testTag("calendar_day_${cell.date}"),
     ) {
@@ -357,7 +360,7 @@ fun RentalScheduleListCard(
 
             if (schedules.isEmpty()) {
                 Surface(
-                    shape = RoundedCornerShape(9.dp),
+                    shape = RoundedCornerShape(LoyRadiusMd),
                     color = LoySurfaceVariant,
                     modifier = Modifier.fillMaxWidth(),
                 ) {
@@ -382,12 +385,12 @@ fun RentalScheduleListCard(
                             if (entry.lines.size > 3) " +${entry.lines.size - 3} more" else ""
 
                         Surface(
-                            shape = RoundedCornerShape(10.dp),
+                            shape = RoundedCornerShape(LoyRadiusMd),
                             color = LoySurfaceVariant,
                             border = BorderStroke(1.dp, if (overdue) LoyWarning.copy(alpha = 0.45f) else LoyBorder),
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clip(RoundedCornerShape(10.dp))
+                                .clip(RoundedCornerShape(LoyRadiusMd))
                                 .clickable { onOpenOrder(r.id) }
                                 .testTag("calendar_schedule_item_${r.id}"),
                         ) {
@@ -421,7 +424,7 @@ fun RentalScheduleListCard(
                                             },
                                             backgroundColor = when {
                                                 r.isReturned -> LoyGreenLight
-                                                overdue -> Color(0xFFFFF3E0)
+                                                overdue -> LoyWarningLight
                                                 else -> LoyInfoLight
                                             },
                                             textColor = when {
@@ -588,11 +591,11 @@ fun EquipmentAvailabilityCard(
                         }
                         val statusBg = when (entry.status) {
                             AvailabilityStatus.AVAILABLE, AvailabilityStatus.UNLIMITED -> LoyGreenLight
-                            AvailabilityStatus.LOW -> Color(0xFFFFF3E0)
+                            AvailabilityStatus.LOW -> LoyWarningLight
                             AvailabilityStatus.FULLY_BOOKED -> LoyErrorLight
                         }
                         Surface(
-                            shape = RoundedCornerShape(9.dp),
+                            shape = RoundedCornerShape(LoyRadiusMd),
                             color = LoySurfaceVariant,
                             modifier = Modifier.fillMaxWidth().testTag("calendar_avail_${entry.item.id}"),
                         ) {
@@ -645,7 +648,7 @@ fun EquipmentAvailabilityCard(
                                         modifier = Modifier
                                             .fillMaxWidth()
                                             .height(5.dp)
-                                            .clip(RoundedCornerShape(4.dp)),
+                                            .clip(RoundedCornerShape(LoyRadiusXs)),
                                     )
                                 }
                             }

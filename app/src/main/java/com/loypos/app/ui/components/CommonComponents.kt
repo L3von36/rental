@@ -96,6 +96,14 @@ import com.loypos.app.ui.theme.TabularMoneyStyle
 import com.loypos.app.ui.theme.LocalLoyMetrics
 import com.loypos.app.ui.theme.accessibleTouchTarget
 import com.loypos.app.ui.theme.tileColorFor
+import com.loypos.app.ui.theme.LoyErrorLight
+import com.loypos.app.ui.theme.LoyErrorSurface
+import com.loypos.app.ui.theme.LoyRadiusLg
+import com.loypos.app.ui.theme.LoyRadiusMd
+import com.loypos.app.ui.theme.LoyRadiusPill
+import com.loypos.app.ui.theme.LoyRadiusSm
+import com.loypos.app.ui.theme.LoyWarningDarkText
+import com.loypos.app.ui.theme.LoyWarningSurface
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.DropdownMenuItem
@@ -147,7 +155,7 @@ fun CompactBottomNavBar(
                     ) {
                         Box(
                             modifier = Modifier
-                                .clip(RoundedCornerShape(999.dp))
+                                .clip(RoundedCornerShape(LoyRadiusPill))
                                 .background(if (entry.selected) indicatorColor else Color.Transparent)
                                 .padding(horizontal = 11.dp, vertical = 2.dp),
                             contentAlignment = Alignment.Center,
@@ -185,7 +193,7 @@ fun CompactSearchField(
     clearTestTag: String? = null,
 ) {
     Surface(
-        shape = RoundedCornerShape(10.dp),
+        shape = RoundedCornerShape(LoyRadiusMd),
         color = LoySurfaceVariant,
         border = BorderStroke(1.dp, LoyBorder),
         modifier = modifier
@@ -272,7 +280,7 @@ fun ItemThumbnail(
     Box(
         modifier = modifier
             .size(size)
-            .clip(RoundedCornerShape(8.dp))
+            .clip(RoundedCornerShape(LoyRadiusSm))
             .background(tint.copy(alpha = 0.14f)),
         contentAlignment = Alignment.Center,
     ) {
@@ -324,7 +332,7 @@ fun StockDotBadge(
             style = MaterialTheme.typography.bodySmall,
             color = when {
                 item.stock <= 0.0 -> LoyError
-                item.stock < effectiveMin -> Color(0xFFB78103)
+                item.stock < effectiveMin -> LoyWarningDarkText
                 else -> LoyTextSecondary
             },
             maxLines = 1,
@@ -343,7 +351,7 @@ fun PillBadge(
     Surface(
         modifier = modifier,
         color = backgroundColor,
-        shape = RoundedCornerShape(999.dp),
+        shape = RoundedCornerShape(LoyRadiusPill),
     ) {
         Text(
             text = text,
@@ -364,7 +372,7 @@ fun GroupCard(
     Surface(
         modifier = modifier.fillMaxWidth(),
         color = LoySurface,
-        shape = RoundedCornerShape(11.dp),
+        shape = RoundedCornerShape(LoyRadiusLg),
         border = BorderStroke(1.dp, LoyBorder),
     ) {
         Column(modifier = Modifier.fillMaxWidth(), content = content)
@@ -394,7 +402,7 @@ fun StatBlock(
 ) {
     Column(
         modifier = modifier
-            .clip(RoundedCornerShape(9.dp))
+            .clip(RoundedCornerShape(LoyRadiusMd))
             .background(LoySurfaceVariant)
             .padding(horizontal = 10.dp, vertical = 7.dp),
     ) {
@@ -510,7 +518,7 @@ fun CurrencyNumPad(
                             .weight(1f)
                             .heightIn(min = metrics.minTouchTarget)
                             .testTag(tag)
-                            .clip(RoundedCornerShape(8.dp))
+                            .clip(RoundedCornerShape(LoyRadiusSm))
                             .clickable {
                                 when (key) {
                                     "BACK" -> onBackspace()
@@ -519,7 +527,7 @@ fun CurrencyNumPad(
                                 }
                             },
                         color = LoySurfaceVariant,
-                        shape = RoundedCornerShape(8.dp),
+                        shape = RoundedCornerShape(LoyRadiusSm),
                         border = BorderStroke(1.dp, LoyBorder),
                     ) {
                         Box(contentAlignment = Alignment.Center) {
@@ -671,7 +679,7 @@ fun InventoryStockAlertSettingsDialog(
                 )
 
                 Surface(
-                    shape = RoundedCornerShape(10.dp),
+                    shape = RoundedCornerShape(LoyRadiusMd),
                     color = if (enabled) LoyGreenLight.copy(alpha = 0.5f) else LoySurfaceVariant,
                     border = BorderStroke(1.dp, if (enabled) LoyGreen else LoyBorder),
                     modifier = Modifier.fillMaxWidth(),
@@ -854,10 +862,10 @@ fun InventoryStockMonitorBanner(
     val hasAlert = lowCount > 0 || outOfStockCount > 0
 
     Surface(
-        shape = RoundedCornerShape(12.dp),
+        shape = RoundedCornerShape(LoyRadiusLg),
         color = when {
-            outOfStockCount > 0 -> Color(0xFFFFF3F0)
-            hasAlert -> Color(0xFFFFF8E1)
+            outOfStockCount > 0 -> LoyErrorSurface
+            hasAlert -> LoyWarningSurface
             else -> LoySurface
         },
         border = BorderStroke(
@@ -882,7 +890,7 @@ fun InventoryStockMonitorBanner(
                 Box(
                     modifier = Modifier
                         .size(34.dp)
-                        .clip(RoundedCornerShape(8.dp))
+                        .clip(RoundedCornerShape(LoyRadiusSm))
                         .background(
                             when {
                                 outOfStockCount > 0 -> LoyError.copy(alpha = 0.15f)
@@ -920,7 +928,7 @@ fun InventoryStockMonitorBanner(
                         fontWeight = FontWeight.Bold,
                         color = when {
                             outOfStockCount > 0 -> LoyError
-                            hasAlert -> Color(0xFFB78103)
+                            hasAlert -> LoyWarningDarkText
                             else -> LoyGreen
                         },
                     )
@@ -961,8 +969,8 @@ fun InventoryStockMonitorBanner(
                             )
                         },
                         colors = FilterChipDefaults.filterChipColors(
-                            selectedContainerColor = if (outOfStockCount > 0) Color(0xFFFFEBEE) else Color(0xFFFFF8E1),
-                            selectedLabelColor = if (outOfStockCount > 0) LoyError else Color(0xFFB78103),
+                            selectedContainerColor = if (outOfStockCount > 0) LoyErrorLight else LoyWarningSurface,
+                            selectedLabelColor = if (outOfStockCount > 0) LoyError else LoyWarningDarkText,
                         ),
                         modifier = Modifier.height(28.dp).testTag("inventory_show_low_chip"),
                     )

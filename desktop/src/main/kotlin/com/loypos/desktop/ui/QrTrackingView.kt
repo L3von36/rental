@@ -430,7 +430,7 @@ fun QrTrackingView(
 
                     if (qrImg != null) {
                         Surface(
-                            shape = RoundedCornerShape(8.dp),
+                            shape = RoundedCornerShape(LoyRadiusMd),
                             color = Color.White,
                             border = BorderStroke(1.dp, LoyBorder),
                         ) {
@@ -486,7 +486,7 @@ fun QrTrackingView(
                                     val lbl = selectedOrder?.let { "#${it.number.toString().padStart(4, '0')} · ${it.customerName ?: "Client"} (${it.eventName})" }
                                         ?: "Standalone check-out (adjusts stock)"
                                     Surface(
-                                        shape = RoundedCornerShape(6.dp),
+                                        shape = RoundedCornerShape(LoyRadiusSm),
                                         color = LoySurface,
                                         border = BorderStroke(1.dp, LoyBorder),
                                         modifier = Modifier

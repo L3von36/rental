@@ -162,7 +162,7 @@ fun AgreementTemplatesView(
             ) {
                 // Template Table
                 Surface(
-                    shape = RoundedCornerShape(8.dp),
+                    shape = RoundedCornerShape(LoyRadiusMd),
                     border = BorderStroke(1.dp, LoyBorder),
                     color = LoySurface,
                 ) {
@@ -257,11 +257,11 @@ fun AgreementTemplatesView(
                         FlowRow(horizontalArrangement = Arrangement.spacedBy(5.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                             DesktopRentalAgreementEngine.placeholders.forEach { ph ->
                                 Surface(
-                                    shape = RoundedCornerShape(4.dp),
+                                    shape = RoundedCornerShape(LoyRadiusXs),
                                     color = LoySurfaceVariant,
                                     border = BorderStroke(1.dp, LoyBorder),
                                     modifier = Modifier
-                                        .clip(RoundedCornerShape(4.dp))
+                                        .clip(RoundedCornerShape(LoyRadiusXs))
                                         .pointerHoverIcon(PointerIcon.Hand)
                                         .clickable {
                                             val sep = if (body.isEmpty() || body.endsWith("\n") || body.endsWith(" ")) "" else " "
@@ -334,7 +334,7 @@ fun AgreementTemplatesView(
                             "Sample Booking Preview (#0042 · Gala Night)"
                         }
                         Surface(
-                            shape = RoundedCornerShape(6.dp),
+                            shape = RoundedCornerShape(LoyRadiusSm),
                             color = LoySurface,
                             border = BorderStroke(1.dp, LoyBorder),
                             modifier = Modifier
@@ -368,7 +368,7 @@ fun AgreementTemplatesView(
                 }
 
                 Surface(
-                    shape = RoundedCornerShape(8.dp),
+                    shape = RoundedCornerShape(LoyRadiusMd),
                     color = LoyBackground,
                     border = BorderStroke(1.dp, LoyBorderStrong),
                     modifier = Modifier.weight(1f).fillMaxWidth(),
@@ -465,7 +465,7 @@ fun DesktopPopulatedAgreementDialog(
                 if (templates.isNotEmpty()) {
                     ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = { expanded = !expanded }) {
                         Surface(
-                            shape = RoundedCornerShape(6.dp),
+                            shape = RoundedCornerShape(LoyRadiusSm),
                             color = LoySurface,
                             border = BorderStroke(1.dp, LoyBorder),
                             modifier = Modifier
@@ -491,7 +491,7 @@ fun DesktopPopulatedAgreementDialog(
                     }
                 }
                 Surface(
-                    shape = RoundedCornerShape(8.dp),
+                    shape = RoundedCornerShape(LoyRadiusMd),
                     color = LoyBackground,
                     border = BorderStroke(1.dp, LoyBorderStrong),
                     modifier = Modifier.fillMaxWidth().height(340.dp),

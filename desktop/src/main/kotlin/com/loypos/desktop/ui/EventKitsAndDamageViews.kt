@@ -297,7 +297,7 @@ fun DesktopEventKitsView(
 
                     if (shortCount > 0) {
                         Surface(
-                            shape = RoundedCornerShape(6.dp),
+                            shape = RoundedCornerShape(LoyRadiusSm),
                             color = LoyWarningLight,
                             border = BorderStroke(1.dp, LoyWarning.copy(alpha = 0.35f)),
                             modifier = Modifier.fillMaxWidth(),
@@ -488,7 +488,7 @@ private fun DesktopEventKitEditorDialog(
                         val qty = selectedQuantities[equip.id]
                         val checked = qty != null && qty > 0.0
                         Surface(
-                            shape = RoundedCornerShape(6.dp),
+                            shape = RoundedCornerShape(LoyRadiusSm),
                             color = if (checked) LoyGreenLight.copy(alpha = 0.45f) else LoyBackground,
                             border = BorderStroke(1.dp, if (checked) LoyGreen else LoyBorder),
                             modifier = Modifier.fillMaxWidth(),
@@ -825,7 +825,7 @@ fun DesktopDamageReportsView(
                                 }
                                 Text(report.itemName, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
-                                    Surface(shape = RoundedCornerShape(4.dp), color = LoySurfaceVariant) {
+                                    Surface(shape = RoundedCornerShape(LoyRadiusXs), color = LoySurfaceVariant) {
                                         Text(
                                             "ID: ${report.itemId}${if (report.itemSku.isNotBlank()) " · SKU: ${report.itemSku}" else ""}",
                                             style = MaterialTheme.typography.labelSmall.copy(fontFamily = FontFamily.Monospace),
@@ -833,7 +833,7 @@ fun DesktopDamageReportsView(
                                         )
                                     }
                                     if (report.unitCode.isNotBlank()) {
-                                        Surface(shape = RoundedCornerShape(4.dp), color = LoySurfaceVariant) {
+                                        Surface(shape = RoundedCornerShape(LoyRadiusXs), color = LoySurfaceVariant) {
                                             Row(
                                                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
                                                 verticalAlignment = Alignment.CenterVertically,
@@ -1008,7 +1008,7 @@ fun DesktopDamageReportsView(
                             bitmap = bmp,
                             contentDescription = "Zoomed damage photo",
                             contentScale = ContentScale.Fit,
-                            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)),
+                            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(LoyRadiusMd)),
                         )
                     } else {
                         Text("Image file not found on disk:\n$path", color = LoyTextSecondary, style = MaterialTheme.typography.bodySmall)
@@ -1083,7 +1083,7 @@ private fun DesktopDamageReportDialog(
                             onExpandedChange = { orderMenuExpanded = !orderMenuExpanded },
                         ) {
                             Surface(
-                                shape = RoundedCornerShape(6.dp),
+                                shape = RoundedCornerShape(LoyRadiusSm),
                                 color = LoySurface,
                                 border = BorderStroke(1.dp, LoyBorder),
                                 modifier = Modifier
@@ -1157,7 +1157,7 @@ private fun DesktopDamageReportDialog(
                         onExpandedChange = { equipMenuExpanded = !equipMenuExpanded },
                     ) {
                         Surface(
-                            shape = RoundedCornerShape(6.dp),
+                            shape = RoundedCornerShape(LoyRadiusSm),
                             color = LoySurface,
                             border = BorderStroke(1.dp, LoyBorder),
                             modifier = Modifier
@@ -1275,7 +1275,7 @@ private fun DesktopDamageReportDialog(
                             Box {
                                 DamagePhotoThumbnail(path = path, sizeDp = 74, onClick = {})
                                 Surface(
-                                    shape = RoundedCornerShape(999.dp),
+                                    shape = RoundedCornerShape(LoyRadiusPill),
                                     color = LoyError,
                                     modifier = Modifier
                                         .align(Alignment.TopEnd)
@@ -1341,7 +1341,7 @@ private fun DamagePhotoThumbnail(
 ) {
     val bmp = rememberDesktopImageBitmap(path)
     Surface(
-        shape = RoundedCornerShape(6.dp),
+        shape = RoundedCornerShape(LoyRadiusSm),
         color = LoyBackground,
         border = BorderStroke(1.dp, LoyBorder),
         modifier = Modifier.size(sizeDp.dp).pointerHoverIcon(PointerIcon.Hand).clickable(onClick = onClick),

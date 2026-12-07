@@ -137,6 +137,10 @@ import com.loypos.app.ui.theme.LoyTextPrimary
 import com.loypos.app.ui.theme.LoyTextSecondary
 import com.loypos.app.ui.theme.LoyWarning
 import com.loypos.app.ui.theme.accessibleTouchTarget
+import com.loypos.app.ui.theme.LoyRadiusLg
+import com.loypos.app.ui.theme.LoyRadiusMd
+import com.loypos.app.ui.theme.LoyRadiusSm
+import com.loypos.app.ui.theme.LoyWarningLight
 import java.util.concurrent.Executors
 
 @kotlin.OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
@@ -334,7 +338,7 @@ fun QrTrackingScreen(
                                                 colors = FilterChipDefaults.filterChipColors(
                                                     selectedContainerColor = when (mode) {
                                                         "check_out" -> LoyInfoLight
-                                                        "maintenance" -> Color(0xFFFFF3E0)
+                                                        "maintenance" -> LoyWarningLight
                                                         else -> LoyGreenLight
                                                     },
                                                     selectedLabelColor = when (mode) {
@@ -445,7 +449,7 @@ fun QrTrackingScreen(
                                             modifier = Modifier
                                                 .fillMaxWidth()
                                                 .height(210.dp)
-                                                .clip(RoundedCornerShape(12.dp))
+                                                .clip(RoundedCornerShape(LoyRadiusLg))
                                                 .background(Color.Black),
                                             contentAlignment = Alignment.Center,
                                         ) {
@@ -455,7 +459,7 @@ fun QrTrackingScreen(
                                                 modifier = Modifier.fillMaxSize(),
                                             )
                                             Surface(
-                                                shape = RoundedCornerShape(12.dp),
+                                                shape = RoundedCornerShape(LoyRadiusLg),
                                                 color = Color.Transparent,
                                                 border = BorderStroke(2.dp, LoyGreen),
                                                 modifier = Modifier.size(145.dp),
@@ -463,7 +467,7 @@ fun QrTrackingScreen(
                                         }
                                     } else {
                                         Surface(
-                                            shape = RoundedCornerShape(12.dp),
+                                            shape = RoundedCornerShape(LoyRadiusLg),
                                             color = LoyBackground,
                                             border = BorderStroke(1.dp, LoyBorder),
                                             modifier = Modifier.fillMaxWidth(),
@@ -560,7 +564,7 @@ fun QrTrackingScreen(
                                     else -> "Catalog Equipment (${formatQty(item.stock)} avail)"
                                 }
                                 Surface(
-                                    shape = RoundedCornerShape(12.dp),
+                                    shape = RoundedCornerShape(LoyRadiusLg),
                                     color = LoySurface,
                                     border = BorderStroke(1.5.dp, LoyGreen),
                                     modifier = Modifier.fillMaxWidth().testTag("qr_resolved_card"),
@@ -586,7 +590,7 @@ fun QrTrackingScreen(
                                                 text = statusText,
                                                 backgroundColor = when {
                                                     unit?.isCheckedOut == true -> LoyInfoLight
-                                                    unit?.isMaintenance == true -> Color(0xFFFFF3E0)
+                                                    unit?.isMaintenance == true -> LoyWarningLight
                                                     else -> LoyGreenLight
                                                 },
                                                 textColor = when {
@@ -727,11 +731,11 @@ fun QrTrackingScreen(
                                     LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                         items(data.items.take(20), key = { it.id }) { equip ->
                                             Surface(
-                                                shape = RoundedCornerShape(10.dp),
+                                                shape = RoundedCornerShape(LoyRadiusMd),
                                                 color = LoySurface,
                                                 border = BorderStroke(1.dp, LoyBorder),
                                                 modifier = Modifier
-                                                    .clip(RoundedCornerShape(10.dp))
+                                                    .clip(RoundedCornerShape(LoyRadiusMd))
                                                     .clickable { previewCatalogQr = equip }
                                                     .testTag("qr_catalog_card_${equip.id}"),
                                             ) {
@@ -759,12 +763,12 @@ fun QrTrackingScreen(
 
                                 items(filteredUnits, key = { it.id }) { unit ->
                                     Surface(
-                                        shape = RoundedCornerShape(10.dp),
+                                        shape = RoundedCornerShape(LoyRadiusMd),
                                         color = LoySurface,
                                         border = BorderStroke(1.dp, LoyBorder),
                                         modifier = Modifier
                                             .fillMaxWidth()
-                                            .clip(RoundedCornerShape(10.dp))
+                                            .clip(RoundedCornerShape(LoyRadiusMd))
                                             .clickable { previewUnit = unit }
                                             .testTag("qr_unit_row_${unit.id}"),
                                     ) {
@@ -776,11 +780,11 @@ fun QrTrackingScreen(
                                             Box(
                                                 modifier = Modifier
                                                     .size(38.dp)
-                                                    .clip(RoundedCornerShape(8.dp))
+                                                    .clip(RoundedCornerShape(LoyRadiusSm))
                                                     .background(
                                                         when {
                                                             unit.isCheckedOut -> LoyInfoLight
-                                                            unit.isMaintenance -> Color(0xFFFFF3E0)
+                                                            unit.isMaintenance -> LoyWarningLight
                                                             else -> LoyGreenLight
                                                         }
                                                     ),
@@ -819,7 +823,7 @@ fun QrTrackingScreen(
                                                 },
                                                 backgroundColor = when {
                                                     unit.isCheckedOut -> LoyInfoLight
-                                                    unit.isMaintenance -> Color(0xFFFFF3E0)
+                                                    unit.isMaintenance -> LoyWarningLight
                                                     else -> LoyGreenLight
                                                 },
                                                 textColor = when {
@@ -854,7 +858,7 @@ fun QrTrackingScreen(
                         ) {
                             items(data.equipmentScanLogs, key = { it.id }) { log ->
                                 Surface(
-                                    shape = RoundedCornerShape(10.dp),
+                                    shape = RoundedCornerShape(LoyRadiusMd),
                                     color = LoySurface,
                                     border = BorderStroke(1.dp, LoyBorder),
                                     modifier = Modifier.fillMaxWidth(),
@@ -876,7 +880,7 @@ fun QrTrackingScreen(
                                                     },
                                                     backgroundColor = when (log.action) {
                                                         "check_out" -> LoyInfoLight
-                                                        "maintenance" -> Color(0xFFFFF3E0)
+                                                        "maintenance" -> LoyWarningLight
                                                         else -> LoyGreenLight
                                                     },
                                                     textColor = when (log.action) {
@@ -934,7 +938,7 @@ fun QrTrackingScreen(
 
                 if (qrBitmap != null) {
                     Surface(
-                        shape = RoundedCornerShape(12.dp),
+                        shape = RoundedCornerShape(LoyRadiusLg),
                         color = Color.White,
                         border = BorderStroke(1.dp, LoyBorder),
                     ) {
@@ -1054,7 +1058,7 @@ fun QrTrackingScreen(
 
                 if (qrBitmap != null) {
                     Surface(
-                        shape = RoundedCornerShape(12.dp),
+                        shape = RoundedCornerShape(LoyRadiusLg),
                         color = Color.White,
                         border = BorderStroke(1.dp, LoyBorder),
                     ) {
@@ -1098,7 +1102,7 @@ fun QrTrackingScreen(
                 Text("Serialized Individual Units (${unitsForItem.size})", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
                 unitsForItem.forEach { u ->
                     Surface(
-                        shape = RoundedCornerShape(8.dp),
+                        shape = RoundedCornerShape(LoyRadiusSm),
                         color = LoyBackground,
                         border = BorderStroke(1.dp, LoyBorder),
                         modifier = Modifier.fillMaxWidth().clickable {

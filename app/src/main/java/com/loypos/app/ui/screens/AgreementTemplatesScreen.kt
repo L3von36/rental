@@ -99,6 +99,7 @@ import com.loypos.app.ui.theme.LoySurface
 import com.loypos.app.ui.theme.LoyTextPrimary
 import com.loypos.app.ui.theme.LoyTextSecondary
 import com.loypos.app.ui.theme.accessibleTouchTarget
+import com.loypos.app.ui.theme.LoyRadiusMd
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
@@ -220,12 +221,12 @@ fun AgreementTemplatesScreen(
                     items(data.agreementTemplates, key = { it.id }) { tpl ->
                         val isSelectedPreview = activePreviewTemplate?.id == tpl.id
                         Surface(
-                            shape = RoundedCornerShape(10.dp),
+                            shape = RoundedCornerShape(LoyRadiusMd),
                             color = if (isSelectedPreview) LoyGreenLight.copy(alpha = 0.22f) else LoySurface,
                             border = BorderStroke(if (isSelectedPreview) 1.5.dp else 1.dp, if (isSelectedPreview) LoyGreen else LoyBorder),
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clip(RoundedCornerShape(10.dp))
+                                .clip(RoundedCornerShape(LoyRadiusMd))
                                 .clickable { previewTemplate = tpl }
                                 .testTag("agreement_template_card_${tpl.id}"),
                         ) {
@@ -359,7 +360,7 @@ fun AgreementTemplatesScreen(
                             }
 
                             Surface(
-                                shape = RoundedCornerShape(10.dp),
+                                shape = RoundedCornerShape(LoyRadiusMd),
                                 color = LoyBackground,
                                 border = BorderStroke(1.dp, LoyBorder),
                                 modifier = Modifier.fillMaxWidth(),
@@ -454,12 +455,12 @@ fun AgreementTemplatesScreen(
                     items(data.agreementTemplates, key = { it.id }) { tpl ->
                         val isSelectedPreview = activePreviewTemplate?.id == tpl.id
                         Surface(
-                            shape = RoundedCornerShape(10.dp),
+                            shape = RoundedCornerShape(LoyRadiusMd),
                             color = LoySurface,
                             border = BorderStroke(if (isSelectedPreview) 1.5.dp else 1.dp, if (isSelectedPreview) LoyGreen else LoyBorder),
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clip(RoundedCornerShape(10.dp))
+                                .clip(RoundedCornerShape(LoyRadiusMd))
                                 .clickable { previewTemplate = tpl }
                                 .testTag("agreement_template_card_${tpl.id}"),
                         ) {
@@ -576,7 +577,7 @@ fun AgreementTemplatesScreen(
                                 }
 
                                 Surface(
-                                    shape = RoundedCornerShape(10.dp),
+                                    shape = RoundedCornerShape(LoyRadiusMd),
                                     color = LoyBackground,
                                     border = BorderStroke(1.dp, LoyBorder),
                                     modifier = Modifier.fillMaxWidth(),
@@ -846,7 +847,7 @@ fun PopulatedAgreementDialog(
                     }
                 }
                 Surface(
-                    shape = RoundedCornerShape(10.dp),
+                    shape = RoundedCornerShape(LoyRadiusMd),
                     color = LoyBackground,
                     border = BorderStroke(1.dp, LoyBorder),
                 ) {

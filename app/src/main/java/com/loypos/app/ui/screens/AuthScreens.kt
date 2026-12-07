@@ -53,7 +53,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
@@ -71,6 +70,9 @@ import com.loypos.app.ui.theme.LoyError
 import com.loypos.app.ui.theme.LoyGreen
 import com.loypos.app.ui.theme.LoyGreenAccent
 import com.loypos.app.ui.theme.LoyTextSecondary
+import com.loypos.app.ui.theme.LoyRadius2xl
+import com.loypos.app.ui.theme.LoyRadiusLg
+import com.loypos.app.ui.theme.LoyRadiusPill
 
 @Composable
 fun SplashScreen() {
@@ -82,7 +84,7 @@ fun SplashScreen() {
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Surface(
-                shape = RoundedCornerShape(18.dp),
+                shape = RoundedCornerShape(LoyRadius2xl),
                 color = Color.White,
                 modifier = Modifier.size(56.dp),
             ) {
@@ -120,11 +122,7 @@ fun AuthGateScreen(
     var showSignUpBo by remember(hasAnyBackOfficeUser) { mutableStateOf(!hasAnyBackOfficeUser) }
 
     val isBackOffice = workspace == AppWorkspace.BACK_OFFICE
-    val headerBrush = if (isBackOffice) {
-        Brush.linearGradient(listOf(BackOfficeNavy, BackOfficeSlate))
-    } else {
-        Brush.linearGradient(listOf(LoyGreen, LoyGreenAccent))
-    }
+    val headerColor = if (isBackOffice) BackOfficeNavy else LoyGreen
 
     Column(
         modifier = Modifier
@@ -136,7 +134,7 @@ fun AuthGateScreen(
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(headerBrush)
+                .background(headerColor)
                 .statusBarsPadding()
                 .padding(horizontal = 18.dp, vertical = 16.dp),
         ) {
@@ -146,7 +144,7 @@ fun AuthGateScreen(
                     .align(Alignment.CenterStart),
             ) {
                 Surface(
-                    shape = RoundedCornerShape(11.dp),
+                    shape = RoundedCornerShape(LoyRadiusLg),
                     color = Color.White.copy(alpha = 0.2f),
                     modifier = Modifier.size(40.dp),
                 ) {
@@ -223,7 +221,7 @@ fun AuthGateScreen(
 
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(13.dp),
+                    shape = RoundedCornerShape(LoyRadiusLg),
                     color = Color.White,
                     tonalElevation = 1.dp,
                 ) {
@@ -282,7 +280,7 @@ fun BackOfficeAuthScreen(
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(Brush.linearGradient(listOf(BackOfficeNavy, BackOfficeSlate)))
+                .background(BackOfficeNavy)
                 .statusBarsPadding()
                 .padding(horizontal = 18.dp, vertical = 16.dp),
         ) {
@@ -296,7 +294,7 @@ fun BackOfficeAuthScreen(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     Surface(
-                        shape = RoundedCornerShape(11.dp),
+                        shape = RoundedCornerShape(LoyRadiusLg),
                         color = Color.White.copy(alpha = 0.16f),
                         modifier = Modifier.size(40.dp),
                     ) {
@@ -310,7 +308,7 @@ fun BackOfficeAuthScreen(
                         }
                     }
                     Surface(
-                        shape = RoundedCornerShape(999.dp),
+                        shape = RoundedCornerShape(LoyRadiusPill),
                         color = BackOfficeTeal,
                     ) {
                         Text(
@@ -355,7 +353,7 @@ fun BackOfficeAuthScreen(
             ) {
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(13.dp),
+                    shape = RoundedCornerShape(LoyRadiusLg),
                     color = Color.White,
                     tonalElevation = 1.dp,
                 ) {

@@ -118,6 +118,8 @@ import com.loypos.app.ui.theme.LoyTextPrimary
 import com.loypos.app.ui.theme.LoyTextSecondary
 import com.loypos.app.ui.theme.TabularMoneyStyle
 import com.loypos.app.ui.theme.accessibleTouchTarget
+import com.loypos.app.ui.theme.LoyRadiusMd
+import com.loypos.app.ui.theme.LoyRadiusSm
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -376,11 +378,11 @@ fun SellScreen(
                     ) {
                         items(data.eventKits, key = { "quick_kit_${it.kit.id}" }) { kitWithItems ->
                             Surface(
-                                shape = RoundedCornerShape(8.dp),
+                                shape = RoundedCornerShape(LoyRadiusSm),
                                 color = LoyGreenLight,
                                 border = BorderStroke(1.dp, LoyGreen.copy(alpha = 0.4f)),
                                 modifier = Modifier
-                                    .clip(RoundedCornerShape(8.dp))
+                                    .clip(RoundedCornerShape(LoyRadiusSm))
                                     .clickable {
                                         transactionViewModel.addEventKit(kitWithItems, data.items)
                                     }
@@ -617,13 +619,13 @@ private fun ProductSaleRow(
     val outOfStock = item.trackStock && item.stock <= 0.0
     val metrics = LocalLoyMetrics.current
     Surface(
-        shape = RoundedCornerShape(10.dp),
+        shape = RoundedCornerShape(LoyRadiusMd),
         color = LoySurface,
         border = BorderStroke(1.dp, if (qtyInCart > 0) LoyGreen else LoyBorder),
         modifier = Modifier
             .fillMaxWidth()
             .alpha(if (outOfStock) 0.52f else 1f)
-            .clip(RoundedCornerShape(10.dp))
+            .clip(RoundedCornerShape(LoyRadiusMd))
             .clickable(enabled = !outOfStock, onClick = onAdd)
             .testTag("product_row_${item.id}"),
     ) {
@@ -680,7 +682,7 @@ private fun ProductSaleRow(
                         .testTag("product_dec_${item.id}"),
                 ) {
                     Surface(
-                        shape = RoundedCornerShape(7.dp),
+                        shape = RoundedCornerShape(LoyRadiusSm),
                         color = LoySurfaceVariant,
                         modifier = Modifier.size(26.dp),
                     ) {
@@ -703,7 +705,7 @@ private fun ProductSaleRow(
                     .testTag("product_inc_${item.id}"),
             ) {
                 Surface(
-                    shape = RoundedCornerShape(7.dp),
+                    shape = RoundedCornerShape(LoyRadiusSm),
                     color = if (outOfStock) LoySurfaceVariant else LoyGreenLight,
                     modifier = Modifier.size(26.dp),
                 ) {
@@ -850,11 +852,11 @@ private fun CheckoutCartSummaryCard(
                     ) {
                         items(cartItems, key = { it.itemId }) { line ->
                             Surface(
-                                shape = RoundedCornerShape(8.dp),
+                                shape = RoundedCornerShape(LoyRadiusSm),
                                 color = LoySurfaceVariant,
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .clip(RoundedCornerShape(8.dp))
+                                    .clip(RoundedCornerShape(LoyRadiusSm))
                                     .clickable { onEditLine(line) },
                             ) {
                                 Row(
@@ -1277,7 +1279,7 @@ fun ReceiptPanelContent(
             ) {
                 items(cartSession.items, key = { it.itemId }) { line ->
                     Surface(
-                        shape = RoundedCornerShape(9.dp),
+                        shape = RoundedCornerShape(LoyRadiusMd),
                         color = LoySurfaceVariant,
                         modifier = Modifier
                             .fillMaxWidth()

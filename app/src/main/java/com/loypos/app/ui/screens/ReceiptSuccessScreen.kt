@@ -59,6 +59,7 @@ import com.loypos.app.ui.theme.LoySurface
 import com.loypos.app.ui.theme.LoyTextPrimary
 import com.loypos.app.ui.theme.LoyTextSecondary
 import com.loypos.app.ui.theme.TabularMoneyStyle
+import com.loypos.app.ui.theme.LoyRadiusLg
 
 @Composable
 fun ReceiptSuccessScreen(
@@ -123,7 +124,7 @@ fun ReceiptSuccessScreen(
             }
 
             Surface(
-                shape = RoundedCornerShape(11.dp),
+                shape = RoundedCornerShape(LoyRadiusLg),
                 color = LoySurface,
                 border = BorderStroke(1.dp, LoyBorder),
                 modifier = Modifier.fillMaxWidth(),

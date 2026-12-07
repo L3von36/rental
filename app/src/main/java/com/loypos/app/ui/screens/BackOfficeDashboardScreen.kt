@@ -119,6 +119,11 @@ import com.loypos.app.ui.theme.LoyTextSecondary
 import com.loypos.app.ui.theme.LoyWarning
 import com.loypos.app.ui.theme.TabularMoneyStyle
 import com.loypos.app.ui.theme.accessibleTouchTarget
+import com.loypos.app.ui.theme.LoyRadiusMd
+import com.loypos.app.ui.theme.LoyRadiusPill
+import com.loypos.app.ui.theme.LoyRadiusSm
+import com.loypos.app.ui.theme.LoyRadiusXs
+import com.loypos.app.ui.theme.LoyWarningLight
 import com.patrykandpatrick.vico.compose.cartesian.CartesianChartHost
 import com.patrykandpatrick.vico.compose.cartesian.axis.rememberBottom
 import com.patrykandpatrick.vico.compose.cartesian.axis.rememberStart
@@ -331,7 +336,7 @@ fun BackOfficeDashboardScreen(
                             modifier = Modifier.weight(1f, fill = false),
                         )
                         Surface(
-                            shape = RoundedCornerShape(999.dp),
+                            shape = RoundedCornerShape(LoyRadiusPill),
                             color = BackOfficeTeal,
                         ) {
                             Text(
@@ -590,7 +595,7 @@ fun BackOfficeDashboardScreen(
                             if (targetCents > 0L) {
                                 LinearProgressIndicator(
                                     progress = { goalRatio },
-                                    modifier = Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(999.dp)),
+                                    modifier = Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(LoyRadiusPill)),
                                     color = if (goalRatio >= 1f) LoyGreen else BackOfficeTeal,
                                     trackColor = LoySurfaceVariant,
                                 )
@@ -704,8 +709,8 @@ fun BackOfficeDashboardScreen(
                             Box(
                                 modifier = Modifier
                                     .size(34.dp)
-                                    .clip(RoundedCornerShape(8.dp))
-                                    .background(if (outOfStockItems.isNotEmpty() || lowStockItems.isNotEmpty()) Color(0xFFFFF3E0) else BackOfficeTealLight),
+                                    .clip(RoundedCornerShape(LoyRadiusSm))
+                                    .background(if (outOfStockItems.isNotEmpty() || lowStockItems.isNotEmpty()) LoyWarningLight else BackOfficeTealLight),
                                 contentAlignment = Alignment.Center,
                             ) {
                                 Icon(
@@ -807,7 +812,7 @@ fun BackOfficeDashboardScreen(
                                                 }
                                                 LinearProgressIndicator(
                                                     progress = { rev.toFloat() / maxBranchRev.toFloat() },
-                                                    modifier = Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(999.dp)),
+                                                    modifier = Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(LoyRadiusPill)),
                                                     color = BackOfficeTeal,
                                                     trackColor = LoySurfaceVariant,
                                                 )
@@ -870,7 +875,7 @@ fun BackOfficeDashboardScreen(
                                         }
                                         LinearProgressIndicator(
                                             progress = { rev.toFloat() / maxBranchRev.toFloat() },
-                                            modifier = Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(999.dp)),
+                                            modifier = Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(LoyRadiusPill)),
                                             color = BackOfficeTeal,
                                             trackColor = LoySurfaceVariant,
                                         )
@@ -941,7 +946,7 @@ fun BackOfficeDashboardScreen(
                                     }
                                     PillBadge(
                                         text = if (item.stock <= 0.0) "Out" else "${formatQty(item.stock)} / ${formatQty(itemMin)}",
-                                        backgroundColor = if (item.stock <= 0.0) LoyErrorLight else Color(0xFFFFF3E0),
+                                        backgroundColor = if (item.stock <= 0.0) LoyErrorLight else LoyWarningLight,
                                         textColor = if (item.stock <= 0.0) LoyError else LoyWarning,
                                     )
                                 }
@@ -1003,7 +1008,7 @@ fun BackOfficeDashboardScreen(
                                             modifier = Modifier
                                                 .width(3.dp)
                                                 .height(26.dp)
-                                                .clip(RoundedCornerShape(2.dp))
+                                                .clip(RoundedCornerShape(LoyRadiusXs))
                                                 .background(if (isSelected) BackOfficeTeal else Color.Transparent),
                                         )
                                         Spacer(Modifier.width(8.dp))
@@ -1049,12 +1054,12 @@ fun BackOfficeDashboardScreen(
                 SectionHeader("Back Office Shortcuts")
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Surface(
-                        shape = RoundedCornerShape(10.dp),
+                        shape = RoundedCornerShape(LoyRadiusMd),
                         color = LoySurface,
                         border = BorderStroke(1.dp, LoyBorder),
                         modifier = Modifier
                             .weight(1f)
-                            .clip(RoundedCornerShape(10.dp))
+                            .clip(RoundedCornerShape(LoyRadiusMd))
                             .clickable(onClick = onNavigateToCustomers),
                     ) {
                         Row(
@@ -1070,12 +1075,12 @@ fun BackOfficeDashboardScreen(
                         }
                     }
                     Surface(
-                        shape = RoundedCornerShape(10.dp),
+                        shape = RoundedCornerShape(LoyRadiusMd),
                         color = LoySurface,
                         border = BorderStroke(1.dp, LoyBorder),
                         modifier = Modifier
                             .weight(1f)
-                            .clip(RoundedCornerShape(10.dp))
+                            .clip(RoundedCornerShape(LoyRadiusMd))
                             .clickable(onClick = onNavigateToAdmin),
                     ) {
                         Row(
@@ -1347,7 +1352,7 @@ private fun BackOfficeRevenueChartCard(
             }
             if (peakPoint != null) {
                 Surface(
-                    shape = RoundedCornerShape(10.dp),
+                    shape = RoundedCornerShape(LoyRadiusMd),
                     color = BackOfficeTealLight.copy(alpha = 0.5f),
                     modifier = Modifier.fillMaxWidth(),
                 ) {
@@ -1478,7 +1483,7 @@ private fun BackOfficeRevenueChartCard(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(10.dp))
+                        .clip(RoundedCornerShape(LoyRadiusMd))
                         .background(BackOfficeTealLight.copy(alpha = 0.6f))
                         .padding(horizontal = 12.dp, vertical = 10.dp),
                     verticalAlignment = Alignment.CenterVertically,

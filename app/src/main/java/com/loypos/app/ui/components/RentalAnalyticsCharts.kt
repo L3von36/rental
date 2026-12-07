@@ -57,6 +57,8 @@ import com.loypos.app.ui.theme.LoyTextPrimary
 import com.loypos.app.ui.theme.LoyTextSecondary
 import com.loypos.app.ui.theme.LoyWarning
 import com.loypos.app.ui.theme.TabularMoneyStyle
+import com.loypos.app.ui.theme.LoyRadiusMd
+import com.loypos.app.ui.theme.LoyRadiusPill
 import com.patrykandpatrick.vico.compose.cartesian.CartesianChartHost
 import com.patrykandpatrick.vico.compose.cartesian.axis.rememberBottom
 import com.patrykandpatrick.vico.compose.cartesian.axis.rememberStart
@@ -252,7 +254,7 @@ fun MonthlyRentalIncomeChartCard(
 
             if (peakMonth != null) {
                 Surface(
-                    shape = RoundedCornerShape(9.dp),
+                    shape = RoundedCornerShape(LoyRadiusMd),
                     color = accentLight.copy(alpha = 0.55f),
                     modifier = Modifier.fillMaxWidth(),
                 ) {
@@ -369,7 +371,7 @@ fun MonthlyRentalIncomeChartCard(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(10.dp))
+                        .clip(RoundedCornerShape(LoyRadiusMd))
                         .background(accentLight.copy(alpha = 0.55f))
                         .padding(horizontal = 12.dp, vertical = 9.dp),
                     verticalAlignment = Alignment.CenterVertically,
@@ -625,7 +627,7 @@ fun EquipmentUtilizationChartCard(
                             }
                             LinearProgressIndicator(
                                 progress = { ratio },
-                                modifier = Modifier.fillMaxWidth().height(5.dp).clip(RoundedCornerShape(999.dp)),
+                                modifier = Modifier.fillMaxWidth().height(5.dp).clip(RoundedCornerShape(LoyRadiusPill)),
                                 color = if (row.utilizationPercent >= 80.0) LoyWarning else accentColor,
                                 trackColor = LoySurfaceVariant,
                             )
@@ -638,7 +640,7 @@ fun EquipmentUtilizationChartCard(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(10.dp))
+                        .clip(RoundedCornerShape(LoyRadiusMd))
                         .background(accentLight.copy(alpha = 0.55f))
                         .padding(horizontal = 12.dp, vertical = 9.dp),
                     verticalAlignment = Alignment.CenterVertically,

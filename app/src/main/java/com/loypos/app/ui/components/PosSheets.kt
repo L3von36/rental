@@ -70,6 +70,7 @@ import com.loypos.app.ui.theme.LoySurfaceVariant
 import com.loypos.app.ui.theme.LoyTextPrimary
 import com.loypos.app.ui.theme.LoyTextSecondary
 import com.loypos.app.ui.theme.TabularMoneyStyle
+import com.loypos.app.ui.theme.LoyRadiusMd
 import kotlin.math.roundToLong
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -125,7 +126,7 @@ fun LineEditorBottomSheet(
 
             Surface(
                 color = LoySurfaceVariant,
-                shape = RoundedCornerShape(10.dp),
+                shape = RoundedCornerShape(LoyRadiusMd),
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Row(
@@ -275,7 +276,7 @@ fun DiscountBottomSheet(
 
             Surface(
                 color = LoySurfaceVariant,
-                shape = RoundedCornerShape(10.dp),
+                shape = RoundedCornerShape(LoyRadiusMd),
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Text(
@@ -491,7 +492,7 @@ fun TicketsBottomSheet(
                         val days = t.ticket.rentalDays.coerceAtLeast(1)
                         val total = t.lines.sumOf { (it.priceCents * it.qty * days).roundToLong() }
                         Surface(
-                            shape = RoundedCornerShape(10.dp),
+                            shape = RoundedCornerShape(LoyRadiusMd),
                             border = BorderStroke(1.dp, LoyBorder),
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -555,7 +556,7 @@ fun BranchPickerSheet(
             branches.forEach { branch ->
                 val selected = branch.id == activeBranchId
                 Surface(
-                    shape = RoundedCornerShape(10.dp),
+                    shape = RoundedCornerShape(LoyRadiusMd),
                     color = if (selected) LoyGreenLight else Color.Transparent,
                     border = BorderStroke(1.dp, if (selected) LoyGreen else LoyBorder),
                     modifier = Modifier

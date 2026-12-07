@@ -53,7 +53,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontFamily
@@ -79,6 +78,11 @@ import com.loypos.app.ui.theme.LoyTextSecondary
 import com.loypos.app.ui.theme.LoyWarning
 import com.loypos.app.ui.theme.TabularMoneyStyle
 import com.loypos.app.ui.theme.accessibleTouchTarget
+import com.loypos.app.ui.theme.LoyInfoLight
+import com.loypos.app.ui.theme.LoyRadiusLg
+import com.loypos.app.ui.theme.LoyRadiusSm
+import com.loypos.app.ui.theme.LoyRadiusXl
+import com.loypos.app.ui.theme.LoyWarningLight
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -99,7 +103,7 @@ fun GlobalRentalSearchBar(
     val showResultsPanel = query.isNotBlank() || selectedTimeframe != RentalTimeframeFilter.ALL
 
     Surface(
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(LoyRadiusXl),
         color = LoySurface,
         border = BorderStroke(1.dp, if (showResultsPanel) accentColor.copy(alpha = 0.45f) else LoyBorder),
         shadowElevation = if (showResultsPanel) 3.dp else 1.dp,
@@ -111,14 +115,7 @@ fun GlobalRentalSearchBar(
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(
-                        Brush.linearGradient(
-                            colors = listOf(
-                                accentLight.copy(alpha = 0.48f),
-                                LoySurface,
-                            )
-                        )
-                    )
+                    .background(accentLight.copy(alpha = 0.48f))
                     .padding(horizontal = 12.dp, vertical = 10.dp),
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -188,7 +185,7 @@ fun GlobalRentalSearchBar(
                             }
                         },
                         singleLine = true,
-                        shape = RoundedCornerShape(12.dp),
+                        shape = RoundedCornerShape(LoyRadiusLg),
                         colors = OutlinedTextFieldDefaults.colors(
                             focusedContainerColor = LoySurface,
                             unfocusedContainerColor = LoySurface,
@@ -353,8 +350,8 @@ private fun RentalAgreementSearchResultRow(
     val timeframeBadgeColors = when {
         result.isRefunded -> LoyErrorLight to LoyError
         result.isOverdue -> LoyErrorLight to LoyError
-        result.timeframe == RentalAgreementTimeframe.CURRENT -> Color(0xFFFFF3E0) to LoyWarning
-        result.timeframe == RentalAgreementTimeframe.FUTURE -> Color(0xFFE3F2FD) to LoyInfo
+        result.timeframe == RentalAgreementTimeframe.CURRENT -> LoyWarningLight to LoyWarning
+        result.timeframe == RentalAgreementTimeframe.FUTURE -> LoyInfoLight to LoyInfo
         else -> LoyGreenLight to LoyGreen
     }
 
@@ -452,7 +449,7 @@ private fun RentalAgreementSearchResultRow(
                 ) {
                     result.equipmentIds.take(4).forEach { eqId ->
                         Surface(
-                            shape = RoundedCornerShape(6.dp),
+                            shape = RoundedCornerShape(LoyRadiusSm),
                             color = LoySurfaceVariant,
                         ) {
                             Row(

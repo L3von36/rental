@@ -329,12 +329,12 @@ fun RentDeskView(
                             ) {
                                 items(snapshot.eventKits, key = { it.id }) { kit ->
                                     Surface(
-                                        shape = RoundedCornerShape(6.dp),
+                                        shape = RoundedCornerShape(LoyRadiusSm),
                                         color = LoyGreenLight,
                                         border = BorderStroke(1.dp, LoyGreen.copy(alpha = 0.28f)),
                                         modifier = Modifier
                                             .height(26.dp)
-                                            .clip(RoundedCornerShape(6.dp))
+                                            .clip(RoundedCornerShape(LoyRadiusSm))
                                             .pointerHoverIcon(PointerIcon.Hand)
                                             .clickable { addEventKit(kit) },
                                     ) {
@@ -384,7 +384,7 @@ fun RentDeskView(
                         val hovered by interaction.collectIsHoveredAsState()
 
                         Surface(
-                            shape = RoundedCornerShape(8.dp),
+                            shape = RoundedCornerShape(LoyRadiusMd),
                             color = if (inCartQty > 0.0) LoyGreenLight.copy(alpha = 0.25f) else LoySurface,
                             border = BorderStroke(
                                 width = if (inCartQty > 0.0) 1.5.dp else 1.dp,
@@ -396,7 +396,7 @@ fun RentDeskView(
                             ),
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clip(RoundedCornerShape(8.dp))
+                                .clip(RoundedCornerShape(LoyRadiusMd))
                                 .hoverable(interaction)
                                 .then(if (!out) Modifier.pointerHoverIcon(PointerIcon.Hand) else Modifier)
                                 .clickable(enabled = !out) { addEquipment(item) },
@@ -541,7 +541,7 @@ fun RentDeskView(
                 val dueStr = formatShortDate(rentalStartMs + rentalDays * 86_400_000L)
                 val startStr = formatShortDate(rentalStartMs)
                 Surface(
-                    shape = RoundedCornerShape(6.dp),
+                    shape = RoundedCornerShape(LoyRadiusSm),
                     color = LoySurfaceHover,
                     border = BorderStroke(1.dp, LoyBorder),
                     modifier = Modifier.fillMaxWidth(),
@@ -806,7 +806,7 @@ fun RentDeskView(
                     snapshot.heldQuotes.forEach { q ->
                         val qTotal = q.lines.sumOf { it.lineTotalCents }
                         Surface(
-                            shape = RoundedCornerShape(8.dp),
+                            shape = RoundedCornerShape(LoyRadiusMd),
                             color = LoyBackground,
                             border = BorderStroke(1.dp, LoyBorder),
                             modifier = Modifier
@@ -897,7 +897,7 @@ fun RentDeskView(
             onDismissRequest = { completedOrderReceipt = null },
             title = { Text("Rental Confirmed · #${order.number.toString().padStart(4, '0')}") },
             text = {
-                Surface(color = LoyBackground, shape = RoundedCornerShape(8.dp), border = BorderStroke(1.dp, LoyBorder)) {
+                Surface(color = LoyBackground, shape = RoundedCornerShape(LoyRadiusMd), border = BorderStroke(1.dp, LoyBorder)) {
                     Text(
                         text = receiptText,
                         fontFamily = FontFamily.Monospace,
@@ -917,12 +917,12 @@ private fun DocketStepButton(
     onClick: () -> Unit,
 ) {
     Surface(
-        shape = RoundedCornerShape(4.dp),
+        shape = RoundedCornerShape(LoyRadiusXs),
         color = LoySurface,
         border = BorderStroke(1.dp, LoyBorderStrong),
         modifier = Modifier
             .size(22.dp)
-            .clip(RoundedCornerShape(4.dp))
+            .clip(RoundedCornerShape(LoyRadiusXs))
             .pointerHoverIcon(PointerIcon.Hand)
             .clickable(onClick = onClick),
     ) {
@@ -947,7 +947,7 @@ private fun ClientPickerDialog(
                 TextButton(onClick = { onSelect(null) }) { Text("Walk-in Client (None)") }
                 clients.forEach { c ->
                     Surface(
-                        shape = RoundedCornerShape(6.dp),
+                        shape = RoundedCornerShape(LoyRadiusSm),
                         color = if (c.id == selectedClientId) LoyGreenLight else LoyBackground,
                         border = BorderStroke(1.dp, if (c.id == selectedClientId) LoyGreen else LoyBorder),
                         modifier = Modifier.fillMaxWidth().pointerHoverIcon(PointerIcon.Hand).clickable { onSelect(c) },
@@ -1147,7 +1147,7 @@ private fun DesktopCheckoutDialog(
                     }
                     if (conflicts.isNotEmpty()) {
                         Surface(
-                            shape = RoundedCornerShape(6.dp),
+                            shape = RoundedCornerShape(LoyRadiusSm),
                             color = LoyWarningLight,
                             border = BorderStroke(1.dp, LoyWarning.copy(alpha = 0.45f)),
                             modifier = Modifier.fillMaxWidth(),

@@ -435,7 +435,7 @@ fun RentalCalendarView(
                                     progress = { entry.utilizationRatio },
                                     color = statusColor,
                                     trackColor = LoySurfaceVariant,
-                                    modifier = Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(4.dp)),
+                                    modifier = Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(LoyRadiusXs)),
                                 )
                             }
                         }
@@ -489,12 +489,12 @@ private fun DesktopCalendarDayCell(
     }
 
     Surface(
-        shape = RoundedCornerShape(6.dp),
+        shape = RoundedCornerShape(LoyRadiusSm),
         color = bgColor,
         border = BorderStroke(if (isSelected || isToday) 1.5.dp else 1.dp, borderColor),
         modifier = modifier
             .height(48.dp)
-            .clip(RoundedCornerShape(6.dp))
+            .clip(RoundedCornerShape(LoyRadiusSm))
             .hoverable(interaction)
             .pointerHoverIcon(PointerIcon.Hand)
             .clickable(onClick = onClick),

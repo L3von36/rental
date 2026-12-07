@@ -74,7 +74,7 @@ fun DesktopSearchInput(
     }
 
     Surface(
-        shape = RoundedCornerShape(6.dp),
+        shape = RoundedCornerShape(LoyRadiusSm),
         color = LoySurface,
         border = BorderStroke(if (focused) 1.5.dp else 1.dp, borderColor),
         modifier = modifier.height(height).hoverable(interaction),
@@ -116,7 +116,7 @@ fun DesktopSearchInput(
                 Box(
                     modifier = Modifier
                         .size(20.dp)
-                        .clip(RoundedCornerShape(4.dp))
+                        .clip(RoundedCornerShape(LoyRadiusXs))
                         .pointerHoverIcon(PointerIcon.Hand)
                         .clickable { onValueChange("") },
                     contentAlignment = Alignment.Center,
@@ -156,7 +156,7 @@ fun DesktopFormInput(
             color = LoyTextSecondary,
         )
         Surface(
-            shape = RoundedCornerShape(6.dp),
+            shape = RoundedCornerShape(LoyRadiusSm),
             color = if (readOnly) LoySurfaceHover else LoySurface,
             border = BorderStroke(if (focused && !readOnly) 1.5.dp else 1.dp, borderColor),
             modifier = Modifier
@@ -202,7 +202,7 @@ fun <T> DesktopSegmentedControl(
     modifier: Modifier = Modifier,
 ) {
     Surface(
-        shape = RoundedCornerShape(6.dp),
+        shape = RoundedCornerShape(LoyRadiusSm),
         color = LoySurfaceVariant,
         border = BorderStroke(1.dp, LoyBorder),
         modifier = modifier.height(34.dp),
@@ -217,7 +217,7 @@ fun <T> DesktopSegmentedControl(
                 val interaction = remember { MutableInteractionSource() }
                 val hovered by interaction.collectIsHoveredAsState()
                 Surface(
-                    shape = RoundedCornerShape(4.dp),
+                    shape = RoundedCornerShape(LoyRadiusXs),
                     color = when {
                         active -> LoySurface
                         hovered -> Color.White.copy(alpha = 0.55f)
@@ -226,7 +226,7 @@ fun <T> DesktopSegmentedControl(
                     border = if (active) BorderStroke(1.dp, LoyBorderStrong.copy(alpha = 0.55f)) else null,
                     modifier = Modifier
                         .fillMaxHeight()
-                        .clip(RoundedCornerShape(4.dp))
+                        .clip(RoundedCornerShape(LoyRadiusXs))
                         .hoverable(interaction)
                         .pointerHoverIcon(PointerIcon.Hand)
                         .clickable { onSelect(value) },
@@ -261,7 +261,7 @@ fun DesktopFilterPill(
     val interaction = remember { MutableInteractionSource() }
     val hovered by interaction.collectIsHoveredAsState()
     Surface(
-        shape = RoundedCornerShape(6.dp),
+        shape = RoundedCornerShape(LoyRadiusSm),
         color = when {
             selected -> selectedBg
             hovered -> LoySurfaceVariant
@@ -273,7 +273,7 @@ fun DesktopFilterPill(
         ),
         modifier = modifier
             .height(28.dp)
-            .clip(RoundedCornerShape(6.dp))
+            .clip(RoundedCornerShape(LoyRadiusSm))
             .hoverable(interaction)
             .pointerHoverIcon(PointerIcon.Hand)
             .clickable(onClick = onClick),
@@ -301,7 +301,7 @@ fun DesktopBadge(
     modifier: Modifier = Modifier,
 ) {
     Surface(
-        shape = RoundedCornerShape(4.dp),
+        shape = RoundedCornerShape(LoyRadiusXs),
         color = bgColor,
         border = BorderStroke(1.dp, fgColor.copy(alpha = 0.22f)),
         modifier = modifier,
@@ -329,7 +329,7 @@ fun DesktopPrimaryButton(
     Button(
         onClick = onClick,
         enabled = enabled,
-        shape = RoundedCornerShape(6.dp),
+        shape = RoundedCornerShape(LoyRadiusSm),
         colors = ButtonDefaults.buttonColors(containerColor = containerColor),
         contentPadding = PaddingValues(horizontal = 14.dp, vertical = 0.dp),
         modifier = modifier.height(34.dp).pointerHoverIcon(PointerIcon.Hand),
@@ -354,7 +354,7 @@ fun DesktopSecondaryButton(
     OutlinedButton(
         onClick = onClick,
         enabled = enabled,
-        shape = RoundedCornerShape(6.dp),
+        shape = RoundedCornerShape(LoyRadiusSm),
         border = BorderStroke(1.dp, LoyBorderStrong),
         colors = ButtonDefaults.outlinedButtonColors(
             containerColor = LoySurface,
@@ -381,7 +381,7 @@ fun DesktopSectionCard(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Surface(
-        shape = RoundedCornerShape(8.dp),
+        shape = RoundedCornerShape(LoyRadiusMd),
         color = LoySurface,
         border = BorderStroke(1.dp, LoyBorder),
         modifier = modifier,
@@ -426,7 +426,7 @@ fun DesktopKpiTile(
     caption: String? = null,
 ) {
     Surface(
-        shape = RoundedCornerShape(8.dp),
+        shape = RoundedCornerShape(LoyRadiusMd),
         color = LoySurface,
         border = BorderStroke(1.dp, LoyBorder),
         modifier = modifier,
@@ -554,7 +554,7 @@ fun DesktopEmptyState(
             modifier = Modifier.padding(24.dp),
         ) {
             Surface(
-                shape = RoundedCornerShape(8.dp),
+                shape = RoundedCornerShape(LoyRadiusMd),
                 color = LoySurfaceVariant,
                 border = BorderStroke(1.dp, LoyBorder),
                 modifier = Modifier.size(44.dp),

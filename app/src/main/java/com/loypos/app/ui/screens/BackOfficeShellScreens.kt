@@ -136,6 +136,9 @@ import com.loypos.app.ui.theme.LoyError
 import com.loypos.app.ui.theme.LoySurface
 import com.loypos.app.ui.theme.LoyTextSecondary
 import com.loypos.app.ui.theme.accessibleTouchTarget
+import com.loypos.app.ui.theme.LoyRadiusMd
+import com.loypos.app.ui.theme.LoyRadiusSm
+import com.loypos.app.ui.theme.LoyRadiusXs
 import kotlin.reflect.KClass
 
 private data class BackOfficeNavItem(
@@ -922,7 +925,7 @@ private fun BackOfficePersistentSidebar(
                     Box(
                         modifier = Modifier
                             .size(32.dp)
-                            .clip(RoundedCornerShape(8.dp))
+                            .clip(RoundedCornerShape(LoyRadiusSm))
                             .background(BackOfficeTeal),
                         contentAlignment = Alignment.Center,
                     ) {
@@ -972,11 +975,11 @@ private fun BackOfficePersistentSidebar(
                     val selected = isSelected(entry)
                     Surface(
                         color = if (selected) BackOfficeTealLight else Color.Transparent,
-                        shape = RoundedCornerShape(8.dp),
+                        shape = RoundedCornerShape(LoyRadiusSm),
                         modifier = Modifier
                             .fillMaxWidth()
                             .heightIn(min = 48.dp)
-                            .clip(RoundedCornerShape(8.dp))
+                            .clip(RoundedCornerShape(LoyRadiusSm))
                             .clickable { onSelect(entry.route) }
                             .testTag(entry.tag),
                     ) {
@@ -991,7 +994,7 @@ private fun BackOfficePersistentSidebar(
                                 modifier = Modifier
                                     .width(3.dp)
                                     .height(18.dp)
-                                    .clip(RoundedCornerShape(2.dp))
+                                    .clip(RoundedCornerShape(LoyRadiusXs))
                                     .background(if (selected) BackOfficeTeal else Color.Transparent),
                             )
                             Icon(
@@ -1016,12 +1019,12 @@ private fun BackOfficePersistentSidebar(
             HorizontalDivider(color = LoyBorder)
             Surface(
                 color = BackOfficeTealLight.copy(alpha = 0.6f),
-                shape = RoundedCornerShape(9.dp),
+                shape = RoundedCornerShape(LoyRadiusMd),
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(10.dp)
                     .heightIn(min = 48.dp)
-                    .clip(RoundedCornerShape(9.dp))
+                    .clip(RoundedCornerShape(LoyRadiusMd))
                     .clickable(onClick = onSwitchToPos)
                     .testTag("bo_sidebar_switch_pos"),
             ) {

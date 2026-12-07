@@ -120,6 +120,11 @@ import com.loypos.app.ui.theme.LoyTextSecondary
 import com.loypos.app.ui.theme.LoyWarning
 import com.loypos.app.ui.theme.TabularMoneyStyle
 import com.loypos.app.ui.theme.accessibleTouchTarget
+import com.loypos.app.ui.theme.LoyRadiusLg
+import com.loypos.app.ui.theme.LoyRadiusMd
+import com.loypos.app.ui.theme.LoyRadiusSm
+import com.loypos.app.ui.theme.LoyRadiusXs
+import com.loypos.app.ui.theme.LoyWarningLight
 
 private data class QuickActionItem(
     val label: String,
@@ -477,12 +482,12 @@ fun DashboardScreen(
                             ) {
                                 rowItems.forEach { action ->
                                     Surface(
-                                        shape = RoundedCornerShape(11.dp),
+                                        shape = RoundedCornerShape(LoyRadiusLg),
                                         color = LoySurface,
                                         border = BorderStroke(1.dp, LoyBorder),
                                         modifier = Modifier
                                             .weight(1f)
-                                            .clip(RoundedCornerShape(11.dp))
+                                            .clip(RoundedCornerShape(LoyRadiusLg))
                                             .clickable(onClick = action.onClick)
                                             .testTag(action.tag),
                                     ) {
@@ -497,7 +502,7 @@ fun DashboardScreen(
                                             Box(
                                                 modifier = Modifier
                                                     .size(30.dp)
-                                                    .clip(RoundedCornerShape(8.dp))
+                                                    .clip(RoundedCornerShape(LoyRadiusSm))
                                                     .background(LoyGreenLight),
                                                 contentAlignment = Alignment.Center,
                                             ) {
@@ -618,8 +623,8 @@ fun DashboardScreen(
                                         Box(
                                             modifier = Modifier
                                                 .size(34.dp)
-                                                .clip(RoundedCornerShape(8.dp))
-                                                .background(if (outOfStockCount + lowStockCount > 0) Color(0xFFFFF3E0) else LoyGreenLight),
+                                                .clip(RoundedCornerShape(LoyRadiusSm))
+                                                .background(if (outOfStockCount + lowStockCount > 0) LoyWarningLight else LoyGreenLight),
                                             contentAlignment = Alignment.Center,
                                         ) {
                                             Icon(
@@ -696,8 +701,8 @@ fun DashboardScreen(
                                 Box(
                                     modifier = Modifier
                                         .size(34.dp)
-                                        .clip(RoundedCornerShape(8.dp))
-                                        .background(if (outOfStockCount + lowStockCount > 0) Color(0xFFFFF3E0) else LoyGreenLight),
+                                        .clip(RoundedCornerShape(LoyRadiusSm))
+                                        .background(if (outOfStockCount + lowStockCount > 0) LoyWarningLight else LoyGreenLight),
                                     contentAlignment = Alignment.Center,
                                 ) {
                                     Icon(
@@ -823,7 +828,7 @@ fun DashboardScreen(
                                             modifier = Modifier
                                                 .width(3.dp)
                                                 .height(28.dp)
-                                                .clip(RoundedCornerShape(2.dp))
+                                                .clip(RoundedCornerShape(LoyRadiusXs))
                                                 .background(if (isSelected) LoyGreen else Color.Transparent),
                                         )
                                         Spacer(Modifier.width(8.dp))
@@ -856,7 +861,7 @@ fun DashboardScreen(
                                                 )
                                                 else -> PillBadge(
                                                     text = "Out",
-                                                    backgroundColor = Color(0xFFFFF3E0),
+                                                    backgroundColor = LoyWarningLight,
                                                     textColor = LoyWarning,
                                                 )
                                             }
@@ -1054,7 +1059,7 @@ private fun DailyRevenueTrendCard(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(10.dp))
+                        .clip(RoundedCornerShape(LoyRadiusMd))
                         .background(LoyGreenLight.copy(alpha = 0.55f))
                         .padding(horizontal = 12.dp, vertical = 10.dp),
                     verticalAlignment = Alignment.CenterVertically,

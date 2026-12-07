@@ -94,6 +94,8 @@ import com.loypos.app.ui.theme.LoyTextPrimary
 import com.loypos.app.ui.theme.LoyTextSecondary
 import com.loypos.app.ui.theme.LoyWarning
 import com.loypos.app.ui.theme.LoyWarningLight
+import com.loypos.app.ui.theme.LoyErrorTint
+import com.loypos.app.ui.theme.LoyRadiusSm
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneOffset
@@ -219,7 +221,7 @@ fun DispatchScreen(
                                 onClick = { filterIdx = idx },
                                 label = { Text(label, style = MaterialTheme.typography.labelSmall) },
                                 colors = FilterChipDefaults.filterChipColors(
-                                    selectedContainerColor = if (idx == 1 && overdueCount > 0) Color(0xFFFDE8E8) else LoyGreenLight,
+                                    selectedContainerColor = if (idx == 1 && overdueCount > 0) LoyErrorTint else LoyGreenLight,
                                     selectedLabelColor = if (idx == 1 && overdueCount > 0) LoyError else LoyGreen,
                                 ),
                                 modifier = Modifier.height(28.dp),
@@ -354,7 +356,7 @@ private fun DispatchStopCard(
                     modifier = Modifier.weight(1f),
                 ) {
                     Surface(
-                        shape = RoundedCornerShape(8.dp),
+                        shape = RoundedCornerShape(LoyRadiusSm),
                         color = if (isPickup) LoySurfaceVariant else LoyGreenLight,
                     ) {
                         Icon(

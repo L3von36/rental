@@ -96,6 +96,8 @@ import com.loypos.app.ui.theme.LoyWarning
 import com.loypos.app.ui.theme.LoyWarningLight
 import com.loypos.app.ui.theme.TabularMoneyStyle
 import com.loypos.app.ui.theme.accessibleTouchTarget
+import com.loypos.app.ui.theme.LoyRadiusMd
+import com.loypos.app.ui.theme.LoyRadiusSm
 import kotlin.math.roundToLong
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -229,12 +231,12 @@ fun EventKitsScreen(
                                 rawDaily
                             }
                             Surface(
-                                shape = RoundedCornerShape(10.dp),
+                                shape = RoundedCornerShape(LoyRadiusMd),
                                 color = if (isSelected) LoyGreenLight.copy(alpha = 0.25f) else LoySurface,
                                 border = BorderStroke(if (isSelected) 1.5.dp else 1.dp, if (isSelected) LoyGreen else LoyBorder),
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .clip(RoundedCornerShape(10.dp))
+                                    .clip(RoundedCornerShape(LoyRadiusMd))
                                     .clickable { selectedKitId = kit.id }
                                     .testTag("event_kit_card_${kit.id}"),
                             ) {
@@ -652,7 +654,7 @@ private fun EventKitCard(
             }
 
             Surface(
-                shape = RoundedCornerShape(8.dp),
+                shape = RoundedCornerShape(LoyRadiusSm),
                 color = LoySurfaceVariant,
                 border = BorderStroke(1.dp, LoyBorder),
                 modifier = Modifier.fillMaxWidth(),
@@ -670,7 +672,7 @@ private fun EventKitCard(
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Surface(
-                                shape = RoundedCornerShape(6.dp),
+                                shape = RoundedCornerShape(LoyRadiusSm),
                                 color = LoyGreenLight,
                             ) {
                                 Text(
@@ -846,12 +848,12 @@ private fun EventKitEditorDialog(
                     val qty = selectedQuantities[item.id]
                     val isSelected = qty != null
                     Surface(
-                        shape = RoundedCornerShape(8.dp),
+                        shape = RoundedCornerShape(LoyRadiusSm),
                         color = if (isSelected) LoyGreenLight else LoySurfaceVariant,
                         border = BorderStroke(1.dp, if (isSelected) LoyGreen else LoyBorder),
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clip(RoundedCornerShape(8.dp))
+                            .clip(RoundedCornerShape(LoyRadiusSm))
                             .clickable {
                                 if (isSelected) {
                                     selectedQuantities.remove(item.id)

@@ -46,6 +46,8 @@ import com.loypos.app.ui.theme.LoyGreenLight
 import com.loypos.app.ui.theme.LoySurface
 import com.loypos.app.ui.theme.LoyTextSecondary
 import com.loypos.app.ui.theme.accessibleTouchTarget
+import com.loypos.app.ui.theme.LoyRadius2xl
+import com.loypos.app.ui.theme.LoyRadiusXs
 
 data class WalkthroughStep(
     val title: String,
@@ -105,7 +107,7 @@ fun GettingStartedOverlay(
 
     Dialog(onDismissRequest = onDismiss) {
         Card(
-            shape = RoundedCornerShape(20.dp),
+            shape = RoundedCornerShape(LoyRadius2xl),
             colors = CardDefaults.cardColors(containerColor = LoySurface),
             elevation = CardDefaults.cardElevation(defaultElevation = 8.dp),
             modifier = Modifier.fillMaxWidth().padding(16.dp).testTag("getting_started_dialog"),
@@ -178,7 +180,7 @@ fun GettingStartedOverlay(
                             modifier = Modifier
                                 .padding(horizontal = 4.dp)
                                 .size(if (active) 24.dp else 8.dp, 8.dp)
-                                .clip(RoundedCornerShape(4.dp))
+                                .clip(RoundedCornerShape(LoyRadiusXs))
                                 .background(if (active) LoyGreen else LoyBorder),
                         )
                     }

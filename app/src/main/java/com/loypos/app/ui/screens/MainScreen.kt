@@ -111,6 +111,9 @@ import com.loypos.app.ui.theme.LoyGreenLight
 import com.loypos.app.ui.theme.LoySurface
 import com.loypos.app.ui.theme.LoyTextPrimary
 import com.loypos.app.ui.theme.LoyTextSecondary
+import com.loypos.app.ui.theme.LoyRadiusMd
+import com.loypos.app.ui.theme.LoyRadiusSm
+import com.loypos.app.ui.theme.LoyRadiusXs
 import kotlin.reflect.KClass
 
 private data class TopLevelDestination(
@@ -764,7 +767,7 @@ private fun PersistentDesktopSidebar(
                     Box(
                         modifier = Modifier
                             .size(34.dp)
-                            .clip(RoundedCornerShape(9.dp))
+                            .clip(RoundedCornerShape(LoyRadiusMd))
                             .background(LoyGreen),
                         contentAlignment = Alignment.Center,
                     ) {
@@ -821,11 +824,11 @@ private fun PersistentDesktopSidebar(
                         val selected = isSelected(entry)
                         Surface(
                             color = if (selected) LoyGreenLight else Color.Transparent,
-                            shape = RoundedCornerShape(8.dp),
+                            shape = RoundedCornerShape(LoyRadiusSm),
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .heightIn(min = 48.dp)
-                                .clip(RoundedCornerShape(8.dp))
+                                .clip(RoundedCornerShape(LoyRadiusSm))
                                 .clickable { onSelect(entry.route) }
                                 .testTag(entry.tag),
                         ) {
@@ -840,7 +843,7 @@ private fun PersistentDesktopSidebar(
                                     modifier = Modifier
                                         .width(3.dp)
                                         .height(18.dp)
-                                        .clip(RoundedCornerShape(2.dp))
+                                        .clip(RoundedCornerShape(LoyRadiusXs))
                                         .background(if (selected) LoyGreen else Color.Transparent),
                                 )
                                 Icon(
@@ -867,12 +870,12 @@ private fun PersistentDesktopSidebar(
                 HorizontalDivider(color = LoyBorder)
                 Surface(
                     color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
-                    shape = RoundedCornerShape(9.dp),
+                    shape = RoundedCornerShape(LoyRadiusMd),
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(10.dp)
                         .heightIn(min = 48.dp)
-                        .clip(RoundedCornerShape(9.dp))
+                        .clip(RoundedCornerShape(LoyRadiusMd))
                         .clickable(onClick = onOpenBackOffice)
                         .testTag("sidebar_open_back_office"),
                 ) {

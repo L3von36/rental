@@ -92,6 +92,10 @@ import com.loypos.app.ui.theme.LoySurface
 import com.loypos.app.ui.theme.LoyTextPrimary
 import com.loypos.app.ui.theme.LoyTextSecondary
 import com.loypos.app.ui.theme.LoyWarning
+import com.loypos.app.ui.theme.BackOfficeNeutralSurface
+import com.loypos.app.ui.theme.BackOfficeNeutralText
+import com.loypos.app.ui.theme.LoyErrorTint
+import com.loypos.app.ui.theme.LoyWarningLight
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -200,7 +204,7 @@ fun MaintenanceScreen(
                                 onClick = { filterIdx = idx },
                                 label = { Text(label, style = MaterialTheme.typography.labelSmall) },
                                 colors = FilterChipDefaults.filterChipColors(
-                                    selectedContainerColor = if (idx == 1 && dueCount > 0) Color(0xFFFDE8E8) else LoyGreenLight,
+                                    selectedContainerColor = if (idx == 1 && dueCount > 0) LoyErrorTint else LoyGreenLight,
                                     selectedLabelColor = if (idx == 1 && dueCount > 0) LoyError else LoyGreen,
                                 ),
                                 modifier = Modifier.height(28.dp),
@@ -350,9 +354,9 @@ private fun MaintenanceScheduleCard(
                         textColor = statusColor,
                     )
                     if (schedule.priority == MaintenanceScheduleEntity.PRIORITY_URGENT) {
-                        PillBadge("Urgent", backgroundColor = Color(0xFFFFEBEE), textColor = LoyError)
+                        PillBadge("Urgent", backgroundColor = LoyErrorLight, textColor = LoyError)
                     } else if (schedule.priority == MaintenanceScheduleEntity.PRIORITY_HIGH) {
-                        PillBadge("High", backgroundColor = Color(0xFFFFF3E0), textColor = LoyWarning)
+                        PillBadge("High", backgroundColor = LoyWarningLight, textColor = LoyWarning)
                     }
                 }
             }
@@ -376,8 +380,8 @@ private fun MaintenanceScheduleCard(
 
                 PillBadge(
                     text = "Rented $rentalCount times",
-                    backgroundColor = Color(0xFFF1F5F9),
-                    textColor = Color(0xFF334155),
+                    backgroundColor = BackOfficeNeutralSurface,
+                    textColor = BackOfficeNeutralText,
                 )
             }
 

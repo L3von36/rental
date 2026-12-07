@@ -68,6 +68,8 @@ import com.loypos.app.ui.theme.LoyGreenDarkText
 import com.loypos.app.ui.theme.LoyGreenLight
 import com.loypos.app.ui.theme.LoySurfaceVariant
 import com.loypos.app.ui.theme.LoyTextSecondary
+import com.loypos.app.ui.theme.LoyRadiusLg
+import com.loypos.app.ui.theme.LoyRadiusSm
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -124,7 +126,7 @@ fun ReceiptPdfPreviewSheet(
                 Box(
                     modifier = Modifier
                         .size(36.dp)
-                        .clip(RoundedCornerShape(8.dp))
+                        .clip(RoundedCornerShape(LoyRadiusSm))
                         .background(LoyGreenLight),
                     contentAlignment = Alignment.Center,
                 ) {
@@ -179,7 +181,7 @@ fun ReceiptPdfPreviewSheet(
 
             // Rendered PDF Pages Preview Frame
             Surface(
-                shape = RoundedCornerShape(12.dp),
+                shape = RoundedCornerShape(LoyRadiusLg),
                 color = LoySurfaceVariant,
                 border = BorderStroke(1.dp, LoyBorder),
                 modifier = Modifier
@@ -222,7 +224,7 @@ fun ReceiptPdfPreviewSheet(
                         ) {
                             preview.previewBitmaps.forEachIndexed { pageIndex, bitmap ->
                                 Surface(
-                                    shape = RoundedCornerShape(7.dp),
+                                    shape = RoundedCornerShape(LoyRadiusSm),
                                     color = Color.White,
                                     shadowElevation = 2.dp,
                                     border = BorderStroke(1.dp, LoyBorder),

@@ -408,7 +408,7 @@ private fun DesktopMaintenanceEditorDialog(
                         onExpandedChange = { itemMenuExpanded = !itemMenuExpanded },
                     ) {
                         Surface(
-                            shape = RoundedCornerShape(6.dp),
+                            shape = RoundedCornerShape(LoyRadiusSm),
                             color = LoySurface,
                             border = BorderStroke(1.dp, LoyBorder),
                             modifier = Modifier

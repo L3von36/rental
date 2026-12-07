@@ -39,12 +39,14 @@ private val LoyLightColorScheme = lightColorScheme(
     onErrorContainer = Color(0xFFB71C1C),
 )
 
+// Shape lock: every radius in the app comes from this scale
+// (pill 999 | xs 4 | sm 8 | md 10 | lg 12 | xl 16 | 2xl 20).
 private val LoyShapes = Shapes(
-    extraSmall = RoundedCornerShape(5.dp),
-    small = RoundedCornerShape(7.dp),
-    medium = RoundedCornerShape(10.dp),
-    large = RoundedCornerShape(13.dp),
-    extraLarge = RoundedCornerShape(18.dp),
+    extraSmall = RoundedCornerShape(LoyRadiusXs),
+    small = RoundedCornerShape(LoyRadiusSm),
+    medium = RoundedCornerShape(LoyRadiusMd),
+    large = RoundedCornerShape(LoyRadiusLg),
+    extraLarge = RoundedCornerShape(LoyRadiusXl),
 )
 
 @Composable

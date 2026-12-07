@@ -121,6 +121,8 @@ import com.loypos.app.ui.theme.LoyWarning
 import com.loypos.app.ui.theme.LoyWarningLight
 import com.loypos.app.ui.theme.TabularMoneyStyle
 import com.loypos.app.ui.theme.accessibleTouchTarget
+import com.loypos.app.ui.theme.LoyRadiusMd
+import com.loypos.app.ui.theme.LoyRadiusSm
 import kotlinx.coroutines.launch
 import java.io.File
 
@@ -329,12 +331,12 @@ fun DamageReportsScreen(
                                 else -> Triple("Minor", LoyInfoLight, LoyInfo)
                             }
                             Surface(
-                                shape = RoundedCornerShape(10.dp),
+                                shape = RoundedCornerShape(LoyRadiusMd),
                                 color = if (isSelected) LoyErrorLight.copy(alpha = 0.25f) else LoySurface,
                                 border = BorderStroke(if (isSelected) 1.5.dp else 1.dp, if (isSelected) LoyError else LoyBorder),
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .clip(RoundedCornerShape(10.dp))
+                                    .clip(RoundedCornerShape(LoyRadiusMd))
                                     .clickable { selectedReportId = report.id }
                                     .testTag("damage_report_card_${report.id}"),
                             ) {
@@ -486,7 +488,7 @@ fun DamageReportsScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .heightIn(min = 240.dp, max = 420.dp)
-                        .clip(RoundedCornerShape(8.dp)),
+                        .clip(RoundedCornerShape(LoyRadiusSm)),
                 )
             },
             confirmButton = {
@@ -583,7 +585,7 @@ private fun DamageReportCard(
 
             if (report.notes.isNotBlank()) {
                 Surface(
-                    shape = RoundedCornerShape(8.dp),
+                    shape = RoundedCornerShape(LoyRadiusSm),
                     color = LoySurfaceVariant,
                     modifier = Modifier.fillMaxWidth(),
                 ) {
@@ -620,7 +622,7 @@ private fun DamageReportCard(
                                 contentScale = ContentScale.Crop,
                                 modifier = Modifier
                                     .size(84.dp)
-                                    .clip(RoundedCornerShape(8.dp))
+                                    .clip(RoundedCornerShape(LoyRadiusSm))
                                     .clickable { onZoomPhoto(path) },
                             )
                         }
@@ -1088,7 +1090,7 @@ private fun DamageReportEditorDialog(
                                     contentScale = ContentScale.Crop,
                                     modifier = Modifier
                                         .fillMaxSize()
-                                        .clip(RoundedCornerShape(8.dp)),
+                                        .clip(RoundedCornerShape(LoyRadiusSm)),
                                 )
                                 Surface(
                                     shape = CircleShape,

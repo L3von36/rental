@@ -96,6 +96,10 @@ import com.loypos.desktop.ui.LoyGreenDark
 import com.loypos.desktop.ui.LoyGreenLight
 import com.loypos.desktop.ui.LoyInfo
 import com.loypos.desktop.ui.LoyInfoLight
+import com.loypos.desktop.ui.LoyRadiusMd
+import com.loypos.desktop.ui.LoyRadiusSm
+import com.loypos.desktop.ui.LoyRadiusXs
+import com.loypos.desktop.ui.LoySidebarAlert
 import com.loypos.desktop.ui.LoySidebarAccent
 import com.loypos.desktop.ui.LoySidebarBg
 import com.loypos.desktop.ui.LoySidebarBorder
@@ -226,7 +230,7 @@ private fun DesktopShell(repository: DesktopRepository) {
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
                     Surface(
-                        shape = RoundedCornerShape(8.dp),
+                        shape = RoundedCornerShape(LoyRadiusMd),
                         color = LoySidebarAccent,
                         modifier = Modifier.size(34.dp),
                     ) {
@@ -317,12 +321,12 @@ private fun DesktopShell(repository: DesktopRepository) {
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     Surface(
-                        shape = RoundedCornerShape(6.dp),
+                        shape = RoundedCornerShape(LoyRadiusSm),
                         color = LoyGreen,
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(36.dp)
-                            .clip(RoundedCornerShape(6.dp))
+                            .clip(RoundedCornerShape(LoyRadiusSm))
                             .pointerHoverIcon(PointerIcon.Hand)
                             .clickable { activeTab = DesktopTab.RENT_DESK },
                     ) {
@@ -386,7 +390,7 @@ private fun DesktopShell(repository: DesktopRepository) {
                                 // Clickable 24h Return Reminder Status Pill
                                 val hasOverdue = dueWithin24h.any { it.isOverdue }
                                 Surface(
-                                    shape = RoundedCornerShape(6.dp),
+                                    shape = RoundedCornerShape(LoyRadiusSm),
                                     color = when {
                                         hasOverdue -> LoyErrorLight
                                         dueWithin24h.isNotEmpty() -> LoyWarningLight
@@ -402,7 +406,7 @@ private fun DesktopShell(repository: DesktopRepository) {
                                     ),
                                     modifier = Modifier
                                         .height(30.dp)
-                                        .clip(RoundedCornerShape(6.dp))
+                                        .clip(RoundedCornerShape(LoyRadiusSm))
                                         .pointerHoverIcon(PointerIcon.Hand)
                                         .clickable { openRentalsDue24h() },
                                 ) {
@@ -627,7 +631,7 @@ private fun DesktopShell(repository: DesktopRepository) {
         // Floating Bottom-Right Desktop Notification Toast
         toastMessage?.let { msg ->
             Surface(
-                shape = RoundedCornerShape(8.dp),
+                shape = RoundedCornerShape(LoyRadiusMd),
                 color = LoySidebarBg,
                 border = BorderStroke(1.dp, LoySidebarAccent.copy(alpha = 0.4f)),
                 shadowElevation = 6.dp,
@@ -677,7 +681,7 @@ private fun SidebarNavRow(
         modifier = Modifier
             .fillMaxWidth()
             .height(34.dp)
-            .clip(RoundedCornerShape(6.dp))
+            .clip(RoundedCornerShape(LoyRadiusSm))
             .background(bgColor)
             .hoverable(interaction)
             .pointerHoverIcon(PointerIcon.Hand)
@@ -712,14 +716,14 @@ private fun SidebarNavRow(
             )
             if (badgeText != null) {
                 Surface(
-                    shape = RoundedCornerShape(4.dp),
+                    shape = RoundedCornerShape(LoyRadiusXs),
                     color = if (badgeIsAlert) LoyWarning.copy(alpha = 0.22f) else LoySidebarAccent.copy(alpha = 0.20f),
                 ) {
                     Text(
                         text = badgeText,
                         style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
                         fontWeight = FontWeight.Bold,
-                        color = if (badgeIsAlert) Color(0xFFFBBF24) else LoySidebarAccent,
+                        color = if (badgeIsAlert) LoySidebarAlert else LoySidebarAccent,
                         modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.dp),
                     )
                 }

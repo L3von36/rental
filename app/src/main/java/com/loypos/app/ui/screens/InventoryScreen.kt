@@ -129,6 +129,12 @@ import com.loypos.app.ui.theme.LoyTextSecondary
 import com.loypos.app.ui.theme.LoyWarning
 import com.loypos.app.ui.theme.TabularMoneyStyle
 import com.loypos.app.ui.theme.tileColorFor
+import com.loypos.app.ui.theme.BackOfficeHoverSurface
+import com.loypos.app.ui.theme.LoyErrorSurface
+import com.loypos.app.ui.theme.LoyRadiusMd
+import com.loypos.app.ui.theme.LoyRadiusSm
+import com.loypos.app.ui.theme.LoyWarningDarkText
+import com.loypos.app.ui.theme.LoyWarningSurface
 import java.io.File
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -371,7 +377,7 @@ fun InventoryScreen(
                                 label = { Text("All", style = MaterialTheme.typography.labelMedium) },
                                 modifier = Modifier.height(30.dp),
                                 colors = FilterChipDefaults.filterChipColors(
-                                    selectedContainerColor = Color(0xFFE8F5E9),
+                                    selectedContainerColor = LoyGreenLight,
                                     selectedLabelColor = LoyGreen,
                                 ),
                             )
@@ -441,12 +447,12 @@ fun InventoryScreen(
                                         ?: "Uncategorized"
                                     val isSelected = windowSize.useSplitPane && !isCreatingItem && activeSplitProduct?.id == product.id
                                     Surface(
-                                        shape = RoundedCornerShape(10.dp),
+                                        shape = RoundedCornerShape(LoyRadiusMd),
                                         color = if (isSelected) LoyGreenLight.copy(alpha = 0.25f) else LoySurface,
                                         border = BorderStroke(if (isSelected) 1.5.dp else 1.dp, if (isSelected) LoyGreen else LoyBorder),
                                         modifier = Modifier
                                             .fillMaxWidth()
-                                            .clip(RoundedCornerShape(10.dp))
+                                            .clip(RoundedCornerShape(LoyRadiusMd))
                                             .clickable {
                                                 isCreatingItem = false
                                                 editingItem = product
@@ -572,12 +578,12 @@ fun InventoryScreen(
                                     val tint = tileColorFor(cat.id)
                                     val isSelected = windowSize.useSplitPane && !isCreatingCategory && activeSplitCategory?.id == cat.id
                                     Surface(
-                                        shape = RoundedCornerShape(10.dp),
+                                        shape = RoundedCornerShape(LoyRadiusMd),
                                         color = if (isSelected) LoyGreenLight.copy(alpha = 0.25f) else LoySurface,
                                         border = BorderStroke(if (isSelected) 1.5.dp else 1.dp, if (isSelected) LoyGreen else LoyBorder),
                                         modifier = Modifier
                                             .fillMaxWidth()
-                                            .clip(RoundedCornerShape(10.dp))
+                                            .clip(RoundedCornerShape(LoyRadiusMd))
                                             .clickable {
                                                 isCreatingCategory = false
                                                 editingCategory = cat
@@ -590,7 +596,7 @@ fun InventoryScreen(
                                             Box(
                                                 modifier = Modifier
                                                     .size(34.dp)
-                                                    .clip(RoundedCornerShape(8.dp))
+                                                    .clip(RoundedCornerShape(LoyRadiusSm))
                                                     .background(tint.copy(alpha = 0.14f)),
                                                 contentAlignment = Alignment.Center,
                                             ) {
@@ -907,7 +913,7 @@ private fun ProductEditorFormContent(
                 Box(
                     modifier = Modifier
                         .size(50.dp)
-                        .clip(RoundedCornerShape(10.dp))
+                        .clip(RoundedCornerShape(LoyRadiusMd))
                         .background(MaterialTheme.colorScheme.surfaceVariant),
                     contentAlignment = Alignment.Center,
                 ) {
@@ -1076,8 +1082,8 @@ private fun ProductEditorFormContent(
                     ?: data.settings.lowStockThreshold
                 if (curStock < effectiveThreshold) {
                     Surface(
-                        shape = RoundedCornerShape(8.dp),
-                        color = if (curStock <= 0.0) Color(0xFFFFF3F0) else Color(0xFFFFF8E1),
+                        shape = RoundedCornerShape(LoyRadiusSm),
+                        color = if (curStock <= 0.0) LoyErrorSurface else LoyWarningSurface,
                         border = BorderStroke(1.dp, if (curStock <= 0.0) LoyError.copy(alpha = 0.4f) else LoyWarning.copy(alpha = 0.5f)),
                         modifier = Modifier.fillMaxWidth(),
                     ) {
@@ -1099,7 +1105,7 @@ private fun ProductEditorFormContent(
                                     "Below safety threshold (< ${formatQty(effectiveThreshold)}). WorkManager will trigger an alert."
                                 },
                                 style = MaterialTheme.typography.bodySmall,
-                                color = if (curStock <= 0.0) LoyError else Color(0xFFB78103),
+                                color = if (curStock <= 0.0) LoyError else LoyWarningDarkText,
                             )
                         }
                     }
@@ -1125,8 +1131,8 @@ private fun ProductEditorFormContent(
             if (!isNew) {
                 val count = data.itemRentalCount(product.id)
                 Surface(
-                    shape = RoundedCornerShape(8.dp),
-                    color = Color(0xFFF8FAFC),
+                    shape = RoundedCornerShape(LoyRadiusSm),
+                    color = BackOfficeHoverSurface,
                     border = BorderStroke(1.dp, LoyBorder),
                     modifier = Modifier.fillMaxWidth(),
                 ) {

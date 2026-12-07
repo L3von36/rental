@@ -31,6 +31,7 @@ val LoyWarning = Color(0xFFD97706)
 val LoyWarningLight = Color(0xFFFFFBEB)
 val LoyInfo = Color(0xFF2563EB)
 val LoyInfoLight = Color(0xFFEFF6FF)
+val LoySidebarAlert = Color(0xFFFBBF24)
 
 // Desktop Sidebar Slate Chrome Tokens
 val LoySidebarBg = Color(0xFF0F172A)
@@ -40,6 +41,14 @@ val LoySidebarBorder = Color(0xFF1E293B)
 val LoySidebarText = Color(0xFFF1F5F9)
 val LoySidebarMuted = Color(0xFF94A3B8)
 val LoySidebarAccent = Color(0xFF10B981)
+
+// Shape lock: one corner-radius scale for the desktop app.
+// pill 999 | xs 4 | sm 6 | md 8 | lg 10
+val LoyRadiusXs = 4.dp
+val LoyRadiusSm = 6.dp
+val LoyRadiusMd = 8.dp
+val LoyRadiusLg = 10.dp
+val LoyRadiusPill = 999.dp
 
 val TabularMoneyStyle = TextStyle(
     fontFeatureSettings = "tnum",
@@ -130,10 +139,12 @@ private val DesktopTypography = Typography(
     ),
 )
 
+// Shape lock: every radius in the desktop app comes from this scale
+// (pill 999 | xs 4 | sm 6 | md 8 | lg 10).
 private val DesktopShapes = Shapes(
-    small = RoundedCornerShape(6.dp),
-    medium = RoundedCornerShape(8.dp),
-    large = RoundedCornerShape(10.dp),
+    small = RoundedCornerShape(LoyRadiusSm),
+    medium = RoundedCornerShape(LoyRadiusMd),
+    large = RoundedCornerShape(LoyRadiusLg),
 )
 
 @Composable
