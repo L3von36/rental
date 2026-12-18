@@ -394,7 +394,10 @@ fun DashboardScreen(
 
                 // Today's Overview
                 item {
-                    SectionHeader("Today's Overview")
+                    SectionHeader(
+                        title = "Today's Overview",
+                        supportingText = "Live rental performance for the selected branch.",
+                    )
                     GroupCard {
                         Column(
                             modifier = Modifier.padding(metrics.cardPadding),
@@ -470,7 +473,10 @@ fun DashboardScreen(
 
                 // Responsive Quick Actions Grid
                 item {
-                    SectionHeader("Quick Actions")
+                    SectionHeader(
+                        title = "Quick Actions",
+                        supportingText = "Jump to the workflows your team uses most.",
+                    )
                     val rows = remember(quickActions, quickActionCols) {
                         quickActions.chunked(quickActionCols)
                     }
@@ -781,7 +787,10 @@ fun DashboardScreen(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    SectionHeader("Recent Rentals")
+                    SectionHeader(
+                        title = "Recent Rentals",
+                        supportingText = "Track dispatch, returns, and overdue orders at a glance.",
+                    )
                     if (branchReceipts.isNotEmpty()) {
                         TextButton(
                             onClick = onNavigateToReceipts,

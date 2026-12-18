@@ -241,13 +241,20 @@ fun SettingsScreen(
     val metrics = LocalLoyMetrics.current
     Column(modifier = Modifier.fillMaxSize().background(LoyBackground)) {
         TopAppBar(
-            expandedHeight = metrics.topBarHeight,
+            expandedHeight = 50.dp,
             title = {
-                Text(
-                    "Settings",
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                )
+                Column {
+                    Text(
+                        "Settings",
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                    )
+                    Text(
+                        "Store, fleet, staff, and sync preferences",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = LoyTextSecondary,
+                    )
+                }
             },
             colors = TopAppBarDefaults.topAppBarColors(containerColor = LoySurface),
             actions = {

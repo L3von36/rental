@@ -114,11 +114,18 @@ fun ShiftScreen(
         TopAppBar(
             expandedHeight = 50.dp,
             title = {
-                Text(
-                    "Shift & Cash Drawer",
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                )
+                Column {
+                    Text(
+                        "Shift & Cash Drawer",
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                    )
+                    Text(
+                        "Open, reconcile, and close drawer activity",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = LoyTextSecondary,
+                    )
+                }
             },
             navigationIcon = {
                 if (onBack != null) {

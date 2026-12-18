@@ -110,6 +110,13 @@ fun ReceiptSuccessScreen(
 
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(
+                    text = "Rental confirmed",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.SemiBold,
+                    color = LoyGreen,
+                )
+                Spacer(Modifier.height(4.dp))
+                Text(
                     text = formatCents(r.totalCents, sym),
                     style = TabularMoneyStyle.merge(MaterialTheme.typography.displaySmall),
                     fontWeight = FontWeight.Bold,
@@ -117,7 +124,7 @@ fun ReceiptSuccessScreen(
                 )
                 Spacer(Modifier.height(2.dp))
                 Text(
-                    text = "Total paid (${r.paymentType})",
+                    text = "Paid by ${r.paymentType.uppercase()} • #${r.number.toString().padStart(4, '0')}",
                     style = MaterialTheme.typography.bodySmall,
                     color = LoyTextSecondary,
                 )
