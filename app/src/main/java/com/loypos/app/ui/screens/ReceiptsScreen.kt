@@ -160,7 +160,16 @@ fun ReceiptsScreen(
     Column(modifier = Modifier.fillMaxSize().background(LoyBackground)) {
         TopAppBar(
             expandedHeight = metrics.topBarHeight,
-            title = { Text("Rentals & Returns", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold) },
+            title = {
+                Column {
+                    Text("Rentals & Returns", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                    Text(
+                        "Track active, overdue, and completed bookings",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = LoyTextSecondary,
+                    )
+                }
+            },
             colors = TopAppBarDefaults.topAppBarColors(containerColor = LoySurface),
             actions = {
                 Box {

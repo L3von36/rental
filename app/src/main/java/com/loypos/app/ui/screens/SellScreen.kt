@@ -992,7 +992,12 @@ fun CartScreen(
         topBar = {
             TopAppBar(
                 expandedHeight = metrics.topBarHeight,
-                title = { Text("Rental Booking (${cartSession.items.size})", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold) },
+                title = {
+                    Column {
+                        Text("Rental Booking (${cartSession.items.size})", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                        Text("Review items, dates, and charges before checkout", style = MaterialTheme.typography.labelSmall, color = LoyTextSecondary)
+                    }
+                },
                 navigationIcon = {
                     IconButton(onClick = onBack, modifier = Modifier.accessibleTouchTarget(metrics.minTouchTarget)) {
                         Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = "Back to catalog", modifier = Modifier.size(20.dp))

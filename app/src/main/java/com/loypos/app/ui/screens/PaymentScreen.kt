@@ -667,7 +667,12 @@ fun PaymentScreen(
         topBar = {
             TopAppBar(
                 expandedHeight = metrics.topBarHeight,
-                title = { Text("Order Checkout", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold) },
+                title = {
+                    Column {
+                        Text("Order Checkout", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                        Text("Confirm booking details and collect payment", style = MaterialTheme.typography.labelSmall, color = LoyTextSecondary)
+                    }
+                },
                 navigationIcon = {
                     IconButton(onClick = onBack, modifier = Modifier.accessibleTouchTarget(metrics.minTouchTarget)) {
                         Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = "Back", modifier = Modifier.size(20.dp))

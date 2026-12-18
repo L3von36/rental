@@ -217,11 +217,18 @@ fun InventoryScreen(
                 TopAppBar(
                     expandedHeight = 50.dp,
                     title = {
-                        Text(
-                            "Equipment & Tools",
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold,
-                        )
+                        Column {
+                            Text(
+                                "Equipment & Tools",
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold,
+                            )
+                            Text(
+                                "Manage catalog, categories, and availability",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = LoyTextSecondary,
+                            )
+                        }
                     },
                     colors = TopAppBarDefaults.topAppBarColors(containerColor = LoySurface),
                     actions = {

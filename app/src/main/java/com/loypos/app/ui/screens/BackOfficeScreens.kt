@@ -198,11 +198,14 @@ fun StockScreen(
             TopAppBar(
                 expandedHeight = 50.dp,
                 title = {
-                    Text(
-                        "Fleet & Availability",
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
-                    )
+                    Column {
+                        Text(
+                            "Fleet & Availability",
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold,
+                        )
+                        Text("Monitor stock levels and restock low items", style = MaterialTheme.typography.labelSmall, color = LoyTextSecondary)
+                    }
                 },
                 navigationIcon = {
                     if (onBack != null) {
@@ -696,11 +699,14 @@ fun CustomersScreen(
             TopAppBar(
                 expandedHeight = 50.dp,
                 title = {
-                    Text(
-                        "Clients (${data.customers.size})",
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
-                    )
+                    Column {
+                        Text(
+                            "Clients (${data.customers.size})",
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold,
+                        )
+                        Text("Customer directory for bookings and follow-ups", style = MaterialTheme.typography.labelSmall, color = LoyTextSecondary)
+                    }
                 },
                 navigationIcon = {
                     IconButton(onClick = onBack, modifier = Modifier.size(42.dp)) {
@@ -1058,11 +1064,14 @@ fun ReportsScreen(
             TopAppBar(
                 expandedHeight = 50.dp,
                 title = {
-                    Text(
-                        "Rental Reports",
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
-                    )
+                    Column {
+                        Text(
+                            "Rental Reports",
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold,
+                        )
+                        Text("Revenue, utilization, and exportable performance", style = MaterialTheme.typography.labelSmall, color = LoyTextSecondary)
+                    }
                 },
                 navigationIcon = {
                     if (onBack != null) {

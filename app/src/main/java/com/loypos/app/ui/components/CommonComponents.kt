@@ -358,7 +358,7 @@ fun PillBadge(
             style = MaterialTheme.typography.labelSmall,
             color = textColor,
             fontWeight = FontWeight.SemiBold,
-            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
+            modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
             maxLines = 1,
         )
     }
@@ -383,14 +383,24 @@ fun GroupCard(
 fun SectionHeader(
     title: String,
     modifier: Modifier = Modifier,
+    supportingText: String? = null,
 ) {
-    Text(
-        text = title.uppercase(),
-        style = MaterialTheme.typography.labelSmall,
-        color = LoyTextSecondary,
-        fontWeight = FontWeight.SemiBold,
-        modifier = modifier.padding(start = 2.dp, top = 8.dp, bottom = 4.dp),
-    )
+    Column(modifier = modifier.padding(start = 2.dp, top = 10.dp, bottom = 6.dp)) {
+        Text(
+            text = title.uppercase(),
+            style = MaterialTheme.typography.labelSmall,
+            color = LoyTextSecondary,
+            fontWeight = FontWeight.SemiBold,
+        )
+        if (!supportingText.isNullOrBlank()) {
+            Spacer(Modifier.height(2.dp))
+            Text(
+                text = supportingText,
+                style = MaterialTheme.typography.bodySmall,
+                color = LoyTextSecondary,
+            )
+        }
+    }
 }
 
 @Composable
@@ -404,7 +414,7 @@ fun StatBlock(
         modifier = modifier
             .clip(RoundedCornerShape(LoyRadiusMd))
             .background(LoySurfaceVariant)
-            .padding(horizontal = 10.dp, vertical = 7.dp),
+            .padding(horizontal = 12.dp, vertical = 10.dp),
     ) {
         Text(
             text = label,
@@ -413,7 +423,7 @@ fun StatBlock(
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
-        Spacer(Modifier.height(2.dp))
+        Spacer(Modifier.height(4.dp))
         Text(
             text = value,
             style = TabularMoneyStyle.merge(MaterialTheme.typography.titleMedium),
@@ -437,13 +447,13 @@ fun EmptyState(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .padding(20.dp),
+            .padding(horizontal = 20.dp, vertical = 28.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
         Box(
             modifier = Modifier
-                .size(48.dp)
+                .size(56.dp)
                 .clip(CircleShape)
                 .background(LoyGreenLight),
             contentAlignment = Alignment.Center,
@@ -452,26 +462,26 @@ fun EmptyState(
                 imageVector = icon,
                 contentDescription = null,
                 tint = LoyGreen,
-                modifier = Modifier.size(24.dp),
+                modifier = Modifier.size(28.dp),
             )
         }
-        Spacer(Modifier.height(10.dp))
+        Spacer(Modifier.height(14.dp))
         Text(
             text = title,
             style = MaterialTheme.typography.titleSmall,
             color = LoyTextPrimary,
             textAlign = TextAlign.Center,
         )
-        Spacer(Modifier.height(3.dp))
+        Spacer(Modifier.height(6.dp))
         Text(
             text = subtitle,
-            style = MaterialTheme.typography.bodySmall,
+            style = MaterialTheme.typography.bodyMedium,
             color = LoyTextSecondary,
             textAlign = TextAlign.Center,
         )
         if (actionLabel != null && onAction != null) {
             val metrics = LocalLoyMetrics.current
-            Spacer(Modifier.height(12.dp))
+            Spacer(Modifier.height(16.dp))
             FilledTonalButton(
                 onClick = onAction,
                 modifier = Modifier.heightIn(min = metrics.minTouchTarget),
